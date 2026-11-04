@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Devils FC · Player Development Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5;min-height:100vh}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:70px 20px 60px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:52px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,6px 6px 0 #000;margin-bottom:12px}
+header p{font-size:20px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic;font-weight:400}
+header .badge{display:inline-block;margin-top:20px;padding:8px 20px;background:#c00000;color:#fff;border-radius:30px;font-weight:700;letter-spacing:1px;font-size:14px;text-transform:uppercase;box-shadow:0 0 20px rgba(255,0,0,.4)}
+main{max-width:1250px;margin:40px auto;padding:0 18px}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:34px;color:#ff4d4d;text-shadow:2px 2px 0 #3a0000;border:none;padding:0;margin-bottom:8px}
+.section-title p{color:#b0b0b0;font-size:16px;max-width:700px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:40px}
+.card{background:#131313;border-radius:18px;padding:30px 26px;text-decoration:none;color:#e5e5e5;border-left:6px solid #b00000;box-shadow:0 8px 25px rgba(0,0,0,.7);transition:.25s;position:relative;overflow:hidden;display:block}
+.card:hover{transform:translateY(-6px);border-left:6px solid #ff4d4d;box-shadow:0 12px 30px rgba(200,0,0,.4);background:#1a1212}
+.card .num{font-size:64px;font-weight:900;color:#3a0a0a;line-height:1;position:absolute;top:10px;right:16px;text-shadow:2px 2px 0 #000;opacity:.7}
+.card h3{color:#ff6b6b;font-size:22px;margin-bottom:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.card p{color:#b0b0b0;font-size:14px;margin-bottom:14px;line-height:1.5}
+.card .tag{display:inline-block;background:#2a0a0a;color:#ff8a8a;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid #6b0000}
+.card .arrow{position:absolute;bottom:20px;right:24px;font-size:26px;color:#ff4d4d;opacity:0;transition:.25s}
+.card:hover .arrow{opacity:1;transform:translateX(4px)}
+.info-panel{background:#131313;border-left:8px solid #c00000;padding:30px;border-radius:18px;margin-bottom:30px;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.info-panel h2{color:#ff4d4d;font-size:26px;margin-bottom:16px;border-bottom:2px solid #6b0000;padding-bottom:8px}
+.info-panel p{color:#d0d0d0;margin-bottom:12px}
+.info-panel ul{margin-left:24px;color:#c8c8c8}
+.info-panel li{margin-bottom:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:40px;border-top:6px solid #c00000;font-size:16px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:12px;text-shadow:2px 2px 0 #3a0000}
+footer p{color:#a0a0a0;max-width:700px;margin:6px auto}
+@media(max-width:600px){header h1{font-size:34px}header p{font-size:16px}.section-title h2{font-size:26px}.card h3{font-size:18px}.card .num{font-size:48px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>RED DEVILS FC</h1>
+<p>Player Development Dashboard</p>
+<div class="badge">⚽ Choose Your Position · Master Your Role</div>
+</header>
+<nav class="rd-nav">
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/players}" class="rd-nav-active">Players</a>
+    <a th:href="@{/teamDoctors}">Team Doctors</a>
+    <a th:href="@{/coaches}">Coaches</a>
+    <a th:href="@{/players/playersManage}" sec:authorize="hasRole('ADMIN')">Manage Players</a>
+</nav>
+<main>
+
+<div class="info-panel">
+<h2>Welcome, Red Devil</h2>
+<p>Every position at Red Devils FC has a complete, dedicated guide built for you. Click any card below to open the full guide for that role. Each guide includes role identity, technical skills, tactical training, match-day checklists, and the formula for that position.</p>
+<ul>
+<li>📖 Read your role guide before every training session.</li>
+<li>🎯 Focus on one section per week to build mastery.</li>
+<li>✅ Use the match-day checklists on game day.</li>
+<li>🔁 Return to this dashboard anytime to switch roles.</li>
+</ul>
+</div>
+
+<div class="section-title">
+<h2>The Red Devils Role Library</h2>
+<p>9 complete guides · one for every position on the pitch</p>
+</div>
+
+<div class="grid">
+
+<a th:href="@{/playersguidance/goalkeeper}" class="card">
+<span class="num">1</span>
+<h3>Goalkeeper</h3>
+<p>Command the box, stop shots, sweep behind the line and start attacks with composure.</p>
+<span class="tag">No. 1</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/fullback}" class="card">
+<span class="num">2</span>
+<h3>Fullback</h3>
+<p>Lock down your wing, overlap with purpose, cross with precision and recover every time.</p>
+<span class="tag">No. 2 / 3</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/centre-back}" class="card">
+<span class="num">4</span>
+<h3>Centre-Back</h3>
+<p>Win every duel, dominate the air, hold the line and build from the back with calm.</p>
+<span class="tag">No. 4 / 5</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/defensive-midfielder}" class="card">
+<span class="num">6</span>
+<h3>Defensive Midfielder</h3>
+<p>Protect the defence, win the ball back, screen space and dictate the rhythm of the team.</p>
+<span class="tag">No. 6</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/central-midfielder}" class="card">
+<span class="num">8</span>
+<h3>Central Midfielder</h3>
+<p>Become the complete No. 8 – press-resistant, creative, box-to-box and dangerous.</p>
+<span class="tag">No. 8</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/attacking-midfielder}" class="card">
+<span class="num">10</span>
+<h3>Attacking Midfielder</h3>
+<p>Unlock defences, create chances, arrive late in the box and control the final third.</p>
+<span class="tag">No. 10</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/winger}" class="card">
+<span class="num">7</span>
+<h3>Winger</h3>
+<p>Beat your fullback 1v1, deliver dangerous crosses and score from wide areas.</p>
+<span class="tag">No. 7 / 11</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/second-striker}" class="card">
+<span class="num">9</span>
+<h3>Second Striker</h3>
+<p>Link midfield and attack, drop into space, combine with the No. 9 and score goals.</p>
+<span class="tag">No. 9 / 10</span>
+<span class="arrow">→</span>
+</a>
+
+<a th:href="@{/playersguidance/striker}" class="card">
+<span class="num">9</span>
+<h3>Striker</h3>
+<p>Lead the line, hold up play, attack every cross and finish with ruthlessness.</p>
+<span class="tag">No. 9</span>
+<span class="arrow">→</span>
+</a>
+
+</div>
+
+<div class="info-panel">
+<h2>How to Download & Share</h2>
+<p>Each guide is a standalone HTML file. You can:</p>
+<ul>
+<li>💾 <strong>Download</strong>: right-click any card → "Save link as…"</li>
+<li>📧 <strong>Email/WhatsApp</strong>: send the .html files directly to players</li>
+<li>🌐 <strong>Host online</strong>: upload the whole folder to GitHub Pages, Netlify, or any web server</li>
+<li>💿 <strong>USB/Copy</strong>: share the folder with the whole team</li>
+</ul>
+<p style="margin-top:12px">Every player opens the file in any browser – no internet, no installation required.</p>
+</div>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · DEVELOPMENT SYSTEM</h2>
+<p>Master your role. Master the game.</p>
+<p>One club. One identity. Every player elite.</p>
+</footer>
+
+</body>
+</html>

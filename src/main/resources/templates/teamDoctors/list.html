@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Doctors | Red Devils FC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="rd-dashboard-page" sec:authorize="isAuthenticated()">
+
+<header class="rd-header">
+    <a class="rd-brand" th:href="@{/dashboard}">
+        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
+        <span class="rd-brand-text">
+            <strong>RED DEVILS <span>FC</span></strong>
+            <small>MEDICAL STAFF</small>
+        </span>
+    </a>
+    <nav class="rd-nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/players}">Players</a>
+        <a th:href="@{/teamDoctors}" class="rd-nav-active">Team Doctors</a>
+        <a th:href="@{/coaches}">Coaches</a>
+        <a th:href="@{/teamDoctors/teamDoctorManage}" sec:authorize="hasRole('ADMIN')">Manage Doctors</a>
+    </nav>
+    <div class="rd-account">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="rd-logout-button">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="rd-dashboard-main">
+    <section class="rd-section">
+        <div class="rd-section-heading">
+            <div>
+                <p class="rd-eyebrow">MEDICAL DEPARTMENT</p>
+                <h2>Team Doctors & Physios</h2>
+            </div>
+            <span class="rd-section-tag">HEALTH & FITNESS</span>
+        </div>
+
+        <div class="rd-card-grid">
+            <div th:each="doctor : ${teamDoctors}" class="rd-feature-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <img th:if="${doctor.imageName != null}" th:src="@{'/uploads/' + ${doctor.imageName}}" alt="Doctor Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rd-red);">
+                    <div th:if="${doctor.imageName == null}" style="width: 60px; height: 60px; border-radius: 50%; background: var(--rd-gray); display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">No Photo</div>
+                    <div>
+                        <h3 th:text="${doctor.fullName}" style="margin-bottom: 0.25rem;">Doctor Name</h3>
+                        <p style="color: var(--rd-red); font-weight: bold; font-size: 0.85rem;" th:text="${doctor.professionalRegistrationNumber}">Reg #</p>
+                    </div>
+                </div>
+                <p><strong>Email:</strong> <span th:text="${doctor.email != null ? doctor.email : 'N/A'}">email</span></p>
+                <p><strong>Phone:</strong> <span th:text="${doctor.phoneNumber != null ? doctor.phoneNumber : 'N/A'}">Phone</span></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="rd-footer">
+    <span>RED DEVILS FC</span>
+    <span>&copy; 2026</span>
+</footer>
+</body>
+</html>

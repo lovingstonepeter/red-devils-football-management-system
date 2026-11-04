@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Devils FC · Centre-Back Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5}
+.topbar{background:#111;padding:14px 20px;border-bottom:2px solid #c00000;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.7)}
+.topbar a.back{color:#ff6b6b;text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid #c00000;border-radius:30px;background:#1a0a0a;font-size:14px;transition:.2s}
+.topbar a.back:hover{background:#c00000;color:#fff}
+.topbar .brand{color:#fff;font-weight:900;letter-spacing:2px;font-size:16px;text-transform:uppercase}
+.topbar .brand span{color:#ff4d4d}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:60px 20px 50px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:44px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,5px 5px 0 #000;margin-bottom:15px}
+header p{font-size:19px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic}
+nav{background:#111;padding:16px 10px;position:sticky;top:64px;z-index:10;border-bottom:2px solid #a00000;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;list-style:none;max-width:1300px;margin:0 auto}
+nav a{text-decoration:none;color:#f0f0f0;font-weight:700;font-size:14px;padding:6px 12px;border-radius:30px;transition:.2s;border:1px solid transparent;text-transform:uppercase;letter-spacing:.4px}
+nav a:hover{background:#c00000;color:#fff;border-color:#ff4d4d}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+section{background:#131313;margin-bottom:30px;padding:32px 30px;border-radius:18px;border-left:8px solid #b00000;box-shadow:0 10px 25px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+h2{color:#ff4d4d;margin-bottom:22px;font-size:30px;font-weight:800;border-bottom:2px solid #6b0000;padding-bottom:8px}
+h3{margin-top:24px;margin-bottom:12px;color:#e6b3b3;font-size:21px;font-weight:700}
+h3:first-of-type{margin-top:6px}
+p{margin-bottom:14px;color:#d0d0d0}
+ul,ol{margin-left:26px;margin-bottom:18px;color:#d4d4d4}
+li{margin-bottom:8px}
+strong{color:#ff8a8a;font-weight:700}
+.hero-box{background:#1e1e1e;border-left:8px solid #c00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0f0f0}
+.hero-box strong{color:#ff6b6b}
+.magic{background:#2a1a0a;border-left:8px solid #ff8c00;padding:24px 26px;margin:24px 0;border-radius:14px;color:#ffd9b3}
+.magic strong{color:#ffb347}
+.danger{background:#2a0a0a;border-left:8px solid #d00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0c0c0}
+.danger h3{color:#ff7b7b}
+.success{background:#0d1f0d;border-left:8px solid #2e8b57;padding:24px 26px;margin:24px 0;border-radius:14px;color:#c8e6c9}
+.success strong{color:#90ee90}
+.formula{background:#000;color:#ffd966;padding:22px 24px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin:28px 0;letter-spacing:1px;border:1px solid #a00000;box-shadow:0 0 16px rgba(180,0,0,.4);font-family:'Courier New',monospace;line-height:1.9}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#1a1a1a;border-radius:12px;overflow:hidden}
+th,td{border:1px solid #3a1a1a;padding:14px 16px;text-align:left;vertical-align:top;color:#e0e0e0}
+th{background:#2b0000;color:#ffb3b3;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.8px;border-bottom:3px solid #c00000}
+td{background:#151515}
+tr:hover td{background:#1f1a1a}
+.checklist{list-style:none;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{background:#1e1e1e;margin-bottom:0;padding:12px 18px;border-radius:10px;border-left:6px solid #b00000;font-weight:500;color:#e0e0e0}
+.checklist li::before{content:"☐ ";color:#ff4d4d;font-weight:bold;margin-right:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:60px;border-top:6px solid #c00000;font-size:15px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:14px;text-shadow:2px 2px 0 #3a0000;border:none;padding:0}
+footer p{color:#a0a0a0;max-width:700px;margin:8px auto}
+footer a{color:#ff6b6b;text-decoration:none;font-weight:700;margin-top:14px;display:inline-block;padding:10px 22px;border:2px solid #c00000;border-radius:30px;transition:.2s}
+footer a:hover{background:#c00000;color:#fff}
+@media(max-width:750px){header h1{font-size:30px}section{padding:22px 18px}h2{font-size:24px}.checklist{grid-template-columns:1fr}nav{top:auto;position:relative}}
+</style>
+</head><body>
+<div class="topbar">
+    <a th:href="@{/playersguidance/index}" class="back"><-Return to Home Players Guide Room-></a>
+    <div class="brand">RED <span>DEVILS</span> FC</div>
+</div>
+
+<header>
+<h1>THE COMPLETE CENTRE-BACK GUIDE</h1>
+<p>How to become a dominant, ball-playing, defensively elite and commanding centre-back</p>
+</header>
+
+<nav><ul>
+<li><a href="#role">Role</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#1v1">1v1</a></li><li><a href="#aerial">Aerial</a></li><li><a href="#positioning">Positioning</a></li><li><a href="#line">Defensive Line</a></li><li><a href="#build">Build-Up</a></li><li><a href="#transitions">Transitions</a></li><li><a href="#setpieces">Set Pieces</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#training">Training</a></li><li><a href="#match">Match Checklist</a></li><li><a href="#mistakes">Mistakes</a></li><li><a href="#identity">Identity</a></li><li><a href="#formula">Formula</a></li>
+</ul></nav>
+
+<main>
+
+<section id="role">
+<h2>1. What Is a Modern Centre-Back?</h2>
+<p>The centre-back is the anchor of the defence – but modern football demands more. A complete centre-back defends, leads, wins aerial duels, and starts attacks with composure on the ball.</p>
+<div class="hero-box"><strong>Your mission:</strong><p>Control the defensive line, win every duel, protect the goalkeeper, start attacks from the back, and lead the team with your voice and presence.</p></div>
+<h3>A complete centre-back must be able to:</h3>
+<ul><li>Defend 1v1 against strikers and wingers.</li><li>Win aerial duels.</li><li>Read danger before it develops.</li><li>Win ground duels and tackles.</li><li>Cover teammates and sweep space.</li><li>Hold the defensive line together.</li><li>Play out from the back under pressure.</li><li>Break lines with passes.</li><li>Win second balls in midfield.</li><li>Defend set pieces in both boxes.</li><li>Organize and communicate.</li><li>Lead by example.</li></ul>
+<div class="formula">READ → WIN DUEL → CLEAR / PASS → ORGANISE → RESET</div>
+</section>
+
+<section id="attributes">
+<h2>2. The Complete Centre-Back Skill Set</h2>
+<table>
+<tr><th>Area</th><th>What You Need</th></tr>
+<tr><td>Technical</td><td>Tackling, heading, passing, first touch, composure</td></tr>
+<tr><td>Physical</td><td>Strength, aerial ability, speed, agility, endurance</td></tr>
+<tr><td>Mental</td><td>Concentration, reading, positioning, bravery</td></tr>
+<tr><td>Tactical</td><td>Line control, marking, sweeping, pressing angles</td></tr>
+<tr><td>Leadership</td><td>Communication, organization, emotional control</td></tr>
+</table>
+</section>
+
+<section id="1v1">
+<h2>3. Defending 1v1</h2>
+<p>Strikers will test you all game. Your body shape and decision-making decide the duel.</p>
+<h3>Key principles</h3>
+<ul><li>Approach at an angle – never straight on.</li><li>Stay low, knees bent, arms out.</li><li>Watch the ball, not the feet.</li><li>Delay rather than dive in.</li><li>Force the attacker into a teammate or away from goal.</li><li>Tackle only when you can win cleanly.</li></ul>
+<div class="danger"><h3>Mistakes to avoid</h3><p>Do not dive in near your own box. One wrong tackle can lead directly to a goal.</p></div>
+<div class="formula">JOCKEY → DELAY → FORCE → WIN</div>
+</section>
+
+<section id="aerial">
+<h2>4. Aerial Duels</h2>
+<p>Winning headers is non-negotiable. It decides who controls set pieces and long balls.</p>
+<h3>Techniques</h3>
+<ul><li>Time your jump from the ball's flight, not the attacker's jump.</li><li>Use your arms for balance and to feel the opponent.</li><li>Attack the ball at your highest point.</li><li>Head clear to the wings, not back into the middle.</li><li>Head for goal from attacking corners.</li></ul>
+<div class="magic"><strong>Rule:</strong> Win the first contact, and the team wins the second ball.</div>
+</section>
+
+<section id="positioning">
+<h2>5. Positioning and Marking</h2>
+<p>Great centre-backs are always in the right place, even before the danger arrives.</p>
+<h3>Positioning</h3>
+<ul><li>Stay goal-side of your striker.</li><li>Be between the ball and the goal.</li><li>Never let the striker get across you.</li><li>Tuck in when the ball is on the other side.</li><li>Cover the fullback when he overlaps.</li><li>Hold your line until the ball forces you to drop.</li></ul>
+<h3>Man-marking vs zonal</h3>
+<ul><li>Man-mark: stay tight, feel the attacker, prevent turns.</li><li>Zonal: protect dangerous space, attack the ball when it enters your zone.</li><li>Choose the system your team uses and master it.</li></ul>
+<div class="formula">GOAL-SIDE → TIGHT → READ → DEFEND</div>
+</section>
+
+<section id="line">
+<h2>6. The Defensive Line</h2>
+<p>The back line is only as strong as its weakest link. Communication holds it together.</p>
+<h3>Line control</h3>
+<ul><li>Stay connected with your partner – never leave gaps.</li><li>Push up together or drop together.</li><li>Communicate constantly – "Step!", "Drop!", "Hold!".</li><li>Watch the offside trap carefully.</li><li>Be ready to step into midfield to press.</li></ul>
+<div class="success">A well-organized defensive line turns a good team into a great one.</div>
+</section>
+
+<section id="build">
+<h2>7. Build-Up Play</h2>
+<p>Modern centre-backs start attacks. Your passing and composure under pressure are essential.</p>
+<h3>Build-up principles</h3>
+<ul><li>Split wide of the goalkeeper when receiving the ball.</li><li>Play forward to the No. 8 or No. 10 when possible.</li><li>Break lines with direct passes to the striker's feet.</li><li>Switch play with accurate long diagonal balls.</li><li>Stay composed under pressure – do not panic.</li><li>Play back to the goalkeeper when necessary.</li></ul>
+<div class="formula">LOOK FORWARD → CHOOSE THE SAFEST PROGRESSION → DELIVER</div>
+<div class="magic"><strong>Elite principle:</strong> A great pass out of the back is worth more than a great clearance.</div>
+</section>
+
+<section id="transitions">
+<h2>8. Transitions</h2>
+<p>Centre-backs are critical in both attacking and defensive transitions.</p>
+<h3>When your team loses the ball</h3>
+<ul><li>Recover shape immediately.</li><li>Protect the space behind the fullbacks.</li><li>Communicate with the No. 6 to slow the counter.</li><li>Delay the attacker until the team recovers.</li></ul>
+<h3>When your team wins the ball</h3>
+<ul><li>Play forward quickly if safe.</li><li>Support the counter-attack from behind the ball.</li><li>Push the defensive line higher to compress space.</li></ul>
+<div class="formula">RECOVER → PROTECT → SLOW → RESET</div>
+</section>
+
+<section id="setpieces">
+<h2>9. Set Pieces</h2>
+<p>Centre-backs dominate both boxes at set pieces.</p>
+<h3>Defensive corners</h3>
+<ul><li>Mark the biggest aerial threats.</li><li>Win the first header – always clear wide.</li><li>Guard the near and far posts as assigned.</li></ul>
+<h3>Attacking corners</h3>
+<ul><li>Attack the ball with commitment.</li><li>Time your run to arrive at the front post.</li><li>Head down and across the goalkeeper.</li><li>React to second balls.</li></ul>
+<div class="formula">RUN → JUMP → WIN → HEAD DOWN → REACT</div>
+</section>
+
+<section id="leadership">
+<h2>10. Leadership and Communication</h2>
+<p>Centre-backs are the loudest and calmest voices on the pitch.</p>
+<h3>Communication</h3>
+<ul><li>Organize the line – "Step!", "Drop!", "Push!".</li><li>Warn teammates – "Man on!", "Time!".</li><li>Direct the No. 6 to press or hold.</li><li>Talk to the goalkeeper constantly.</li><li>Stay calm after conceding.</li></ul>
+<div class="success">Leadership is not just shouting. It's being right in every moment and being heard by everyone.</div>
+</section>
+
+<section id="training">
+<h2>11. Individual Training Structure</h2>
+<table>
+<tr><th>Training Area</th><th>Suggested Time</th><th>Focus</th></tr>
+<tr><td>1v1 defending</td><td>20 min</td><td>Body shape, jockeying, tackling</td></tr>
+<tr><td>Aerial duels</td><td>20 min</td><td>Timing, strength, clearing headers</td></tr>
+<tr><td>Passing</td><td>20 min</td><td>Short, long, line-breaking</td></tr>
+<tr><td>Positioning drills</td><td>15 min</td><td>Line control, tucking in, sweeping</td></tr>
+<tr><td>Set pieces</td><td>15 min</td><td>Attacking and defensive corners</td></tr>
+<tr><td>Strength and mobility</td><td>20 min</td><td>Core, legs, agility</td></tr>
+</table>
+<h3>Specific drills</h3>
+<ul><li>1v1 duels with strikers.</li><li>Heading clearances under pressure.</li><li>Passing under pressure from a press.</li><li>Cover shadow drills for line control.</li><li>Corner defending and attacking.</li></ul>
+<div class="formula">DEFEND → CLEAR → PASS → ORGANISE → RESET</div>
+</section>
+
+<section id="match">
+<h2>12. Match-Day Centre-Back Checklist</h2>
+<ul class="checklist">
+<li>Stay goal-side of your striker.</li><li>Do not dive into tackles.</li><li>Win every aerial duel.</li><li>Clear the ball wide.</li><li>Communicate constantly.</li><li>Hold the defensive line together.</li><li>Tuck in when the ball is far.</li><li>Cover the fullback when he overlaps.</li><li>Stay composed in build-up.</li><li>Break lines with passes.</li><li>Switch play with diagonals.</li><li>Attack corners with commitment.</li><li>Defend corners with aggression.</li><li>React to second balls.</li><li>Protect the goalkeeper.</li><li>Read the game before it develops.</li><li>Slow transitions with smart fouls if needed.</li><li>Push the line up when safe.</li><li>Stay disciplined positionally.</li><li>Lead the team with calm and energy.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>13. Mistakes to Avoid</h2>
+<div class="danger">
+<h3>1. Diving into tackles</h3><p>Patience wins more duels than aggression.</p>
+<h3>2. Losing your striker in the box</h3><p>Always know where your man is and stay goal-side.</p>
+<h3>3. Clearing into the middle</h3><p>Clear to the wings – never back into your own box.</p>
+<h3>4. Breaking the line</h3><p>Never leave gaps between you and your partner.</p>
+<h3>5. Panicking on the ball</h3><p>Composure in build-up is your greatest asset.</p>
+<h3>6. Not communicating</h3><p>Your voice organizes the whole defence.</p>
+<h3>7. Losing focus after mistakes</h3><p>Reset immediately – the next action matters most.</p>
+<h3>8. Standing flat-footed</h3><p>Always be ready to react.</p>
+</div>
+</section>
+
+<section id="identity">
+<h2>14. Build Your Centre-Back Identity</h2>
+<p>Choose the profile that fits your strengths and train to become elite at it.</p>
+<div class="hero-box">
+<h3>Your target identity:</h3>
+<p><strong>Commanding.</strong><br>You own the box and the defensive line.</p>
+<p><strong>Dominant in the air.</strong><br>Wingers and strikers fear your leap.</p>
+<p><strong>Composed.</strong><br>You play out from the back without panic.</p>
+<p><strong>Intelligent.</strong><br>You read the game and stop danger before it starts.</p>
+<p><strong>Leading.</strong><br>You make those around you better.</p>
+</div>
+</section>
+
+<section id="formula">
+<h2>15. The Complete Centre-Back Formula</h2>
+<div class="formula">
+READ<br>↓<br>POSITION<br>↓<br>WIN DUEL<br>↓<br>CLEAR / PASS<br>↓<br>RECOVER SHAPE<br>↓<br>ORGANISE<br>↓<br>BUILD AGAIN<br>↓<br>LEAD<br>↓<br>DO IT AGAIN
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · THE CENTRE-BACK PROJECT</h2>
+<p>Read. Win. Clear. Pass. Organise. Lead. Repeat.</p>
+<p>Anchor the defence with presence and intelligence.</p>
+<a th:href="@{/playersguidance/index}"><-Return to Home Players Guide Room</a>
+</footer>
+
+</body></html>

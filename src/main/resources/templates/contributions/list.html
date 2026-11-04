@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundraising Campaigns | Red Devils FC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="rd-dashboard-page" sec:authorize="isAuthenticated()">
+
+<header class="rd-header">
+    <a class="rd-brand" th:href="@{/dashboard}">
+        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
+        <span class="rd-brand-text">
+            <strong>RED DEVILS <span>FC</span></strong>
+            <small>TREASURY & CAMPAIGN MANAGEMENT</small>
+        </span>
+    </a>
+    <nav class="rd-nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/contributions}" class="rd-nav-active">Campaigns</a>
+        <a th:href="@{/chat}">Club Chat</a>
+    </nav>
+    <div class="rd-account">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="rd-logout-button">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="rd-dashboard-main">
+    <section class="rd-section">
+        <div class="rd-section-heading">
+            <div>
+                <p class="rd-eyebrow">FINANCIAL CAMPAIGNS</p>
+                <h2>Club Fundraising Campaigns</h2>
+            </div>
+            <span class="rd-section-tag" th:text="'Total Raised: KES ' + ${totalRaised}">Total Raised: KES 0</span>
+        </div>
+
+        <!-- Create Campaign Form (Treasurer, Secretary, Admin) -->
+        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+            <h3>Create New Fundraising Campaign</h3>
+            <form th:action="@{/contributions/campaign/add}" method="post" style="display: grid; gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <label>Campaign Title:</label>
+                    <input type="text" name="title" required placeholder="e.g. Matchday Transport & Accommodation" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                </div>
+                <div>
+                    <label>Description:</label>
+                    <textarea name="description" rows="2" placeholder="Brief details about the campaign..." style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;"></textarea>
+                </div>
+                <div>
+                    <label>Target Amount (KES):</label>
+                    <input type="number" step="0.01" name="targetAmount" placeholder="0.00" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                </div>
+                <button type="submit" class="rd-primary-button">Launch Campaign</button>
+            </form>
+        </div>
+
+        <!-- Campaigns List -->
+        <div class="rd-feature-card">
+            <h3>Active Campaigns (<span th:text="${campaignCount}">0</span>)</h3>
+            <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+                <div th:each="c : ${campaigns}" style="background: var(--rd-black); padding: 1rem; border: 1px solid var(--rd-gray); border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="color: white; margin-bottom: 0.25rem;" th:text="${c.title}">Campaign Title</h4>
+                        <p style="color: var(--rd-text-muted); font-size: 0.85rem; margin: 0;" th:text="${c.description}">Description text...</p>
+                        <small style="color: #10B981; display: block; margin-top: 0.5rem;">Target: KES <span th:text="${c.targetAmount}">0.00</span></small>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <a th:href="@{'/contributions/' + ${c.id}}" class="rd-secondary-button" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; text-decoration: none;">View Contributors</a>
+                        <a th:href="@{'/contributions/campaign/delete/' + ${c.id}}" onclick="return confirm('Are you sure you want to delete this campaign and its contributor records?');" style="color: var(--rd-red); text-decoration: none; font-weight: bold; font-size: 0.85rem;" sec:authorize="hasAnyRole('ADMIN', 'TREASURER')">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="rd-footer">
+    <span>RED DEVILS FC</span>
+    <span>&copy; 2026</span>
+</footer>
+</body>
+</html>

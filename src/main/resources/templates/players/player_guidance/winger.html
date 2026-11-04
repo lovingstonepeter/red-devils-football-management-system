@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Devils FC · Winger Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5}
+.topbar{background:#111;padding:14px 20px;border-bottom:2px solid #c00000;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.7)}
+.topbar a.back{color:#ff6b6b;text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid #c00000;border-radius:30px;background:#1a0a0a;font-size:14px;transition:.2s}
+.topbar a.back:hover{background:#c00000;color:#fff}
+.topbar .brand{color:#fff;font-weight:900;letter-spacing:2px;font-size:16px;text-transform:uppercase}
+.topbar .brand span{color:#ff4d4d}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:60px 20px 50px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:44px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,5px 5px 0 #000;margin-bottom:15px}
+header p{font-size:19px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic}
+nav{background:#111;padding:16px 10px;position:sticky;top:64px;z-index:10;border-bottom:2px solid #a00000;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;list-style:none;max-width:1300px;margin:0 auto}
+nav a{text-decoration:none;color:#f0f0f0;font-weight:700;font-size:14px;padding:6px 12px;border-radius:30px;transition:.2s;border:1px solid transparent;text-transform:uppercase;letter-spacing:.4px}
+nav a:hover{background:#c00000;color:#fff;border-color:#ff4d4d}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+section{background:#131313;margin-bottom:30px;padding:32px 30px;border-radius:18px;border-left:8px solid #b00000;box-shadow:0 10px 25px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+h2{color:#ff4d4d;margin-bottom:22px;font-size:30px;font-weight:800;border-bottom:2px solid #6b0000;padding-bottom:8px}
+h3{margin-top:24px;margin-bottom:12px;color:#e6b3b3;font-size:21px;font-weight:700}
+h3:first-of-type{margin-top:6px}
+p{margin-bottom:14px;color:#d0d0d0}
+ul,ol{margin-left:26px;margin-bottom:18px;color:#d4d4d4}
+li{margin-bottom:8px}
+strong{color:#ff8a8a;font-weight:700}
+.hero-box{background:#1e1e1e;border-left:8px solid #c00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0f0f0}
+.hero-box strong{color:#ff6b6b}
+.magic{background:#2a1a0a;border-left:8px solid #ff8c00;padding:24px 26px;margin:24px 0;border-radius:14px;color:#ffd9b3}
+.magic strong{color:#ffb347}
+.danger{background:#2a0a0a;border-left:8px solid #d00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0c0c0}
+.danger h3{color:#ff7b7b}
+.success{background:#0d1f0d;border-left:8px solid #2e8b57;padding:24px 26px;margin:24px 0;border-radius:14px;color:#c8e6c9}
+.success strong{color:#90ee90}
+.formula{background:#000;color:#ffd966;padding:22px 24px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin:28px 0;letter-spacing:1px;border:1px solid #a00000;box-shadow:0 0 16px rgba(180,0,0,.4);font-family:'Courier New',monospace;line-height:1.9}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#1a1a1a;border-radius:12px;overflow:hidden}
+th,td{border:1px solid #3a1a1a;padding:14px 16px;text-align:left;vertical-align:top;color:#e0e0e0}
+th{background:#2b0000;color:#ffb3b3;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.8px;border-bottom:3px solid #c00000}
+td{background:#151515}
+tr:hover td{background:#1f1a1a}
+.checklist{list-style:none;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{background:#1e1e1e;margin-bottom:0;padding:12px 18px;border-radius:10px;border-left:6px solid #b00000;font-weight:500;color:#e0e0e0}
+.checklist li::before{content:"☐ ";color:#ff4d4d;font-weight:bold;margin-right:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:60px;border-top:6px solid #c00000;font-size:15px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:14px;text-shadow:2px 2px 0 #3a0000;border:none;padding:0}
+footer p{color:#a0a0a0;max-width:700px;margin:8px auto}
+footer a{color:#ff6b6b;text-decoration:none;font-weight:700;margin-top:14px;display:inline-block;padding:10px 22px;border:2px solid #c00000;border-radius:30px;transition:.2s}
+footer a:hover{background:#c00000;color:#fff}
+@media(max-width:750px){header h1{font-size:30px}section{padding:22px 18px}h2{font-size:24px}.checklist{grid-template-columns:1fr}nav{top:auto;position:relative}}
+</style>
+</head><body>
+
+<div class="topbar">
+<a th:href="@{/playersguidance/index}" class="back"><-Return to Home Players Guide Room</a>
+<div class="brand">RED <span>DEVILS</span> FC</div>
+</div>
+
+<header>
+<h1>THE COMPLETE WINGER GUIDE</h1>
+<p>How to become a dangerous, explosive, creative and goal-scoring winger</p>
+</header>
+
+<nav><ul>
+<li><a href="#role">Role</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#1v1">1v1</a></li><li><a href="#dribbling">Dribbling</a></li><li><a href="#speed">Speed &amp; Movement</a></li><li><a href="#crossing">Crossing</a></li><li><a href="#cutinside">Cutting Inside</a></li><li><a href="#finishing">Finishing</a></li><li><a href="#pressing">Pressing</a></li><li><a href="#transitions">Transitions</a></li><li><a href="#training">Training</a></li><li><a href="#match">Match Checklist</a></li><li><a href="#mistakes">Mistakes</a></li><li><a href="#identity">Identity</a></li><li><a href="#formula">Formula</a></li>
+</ul></nav>
+
+<main>
+
+<section id="role">
+<h2>1. What Is a Modern Winger?</h2>
+<p>The winger is the most dangerous 1v1 attacker on the pitch. They stretch defences, beat fullbacks, deliver crosses and score goals.</p>
+<div class="hero-box"><strong>Your mission:</strong><p>Attack your fullback relentlessly, stretch the defence, deliver dangerous balls and score goals from wide areas.</p></div>
+<h3>A complete winger must be able to:</h3>
+<ul><li>Beat fullbacks 1v1.</li><li>Dribble at speed.</li><li>Cross accurately with both feet.</li><li>Cut inside and shoot.</li><li>Run in behind the defence.</li><li>Combine with the fullback.</li><li>Attack the back post on crosses.</li><li>Press the fullback defensively.</li><li>Track back on transitions.</li><li>Score goals regularly.</li><li>Create chances for the striker.</li><li>Change the game with one moment.</li></ul>
+<div class="formula">RECEIVE → ATTACK → BEAT → DELIVER / FINISH</div>
+</section>
+
+<section id="attributes">
+<h2>2. The Complete Winger Skill Set</h2>
+<table>
+<tr><th>Area</th><th>What You Need</th></tr>
+<tr><td>Technical</td><td>Dribbling, first touch, crossing, shooting, finishing</td></tr>
+<tr><td>Physical</td><td>Acceleration, top speed, agility, balance, stamina</td></tr>
+<tr><td>Mental</td><td>Confidence, bravery, decision-making, awareness</td></tr>
+<tr><td>Tactical</td><td>1v1 attacking, movement, pressing angles</td></tr>
+<tr><td>Creative</td><td>Beating defenders, unpredictable final balls</td></tr>
+</table>
+</section>
+
+<section id="1v1">
+<h2>3. Attacking 1v1</h2>
+<p>Winning the 1v1 against the fullback is the most important skill of a winger.</p>
+<h3>1v1 principles</h3>
+<ul><li>Attack the defender at speed.</li><li>Run at the defender's front foot.</li><li>Keep the ball close in tight spaces.</li><li>Use body feints to unbalance the defender.</li><li>Commit to your direction – hesitation kills the attack.</li><li>Change direction sharply with your first touch.</li></ul>
+<div class="magic"><strong>Rule:</strong> Make the defender commit first. Then beat him.</div>
+<div class="formula">APPROACH → FEINT → COMMIT → BEAT</div>
+</section>
+
+<section id="dribbling">
+<h2>4. Dribbling at Speed</h2>
+<p>Wingers must dribble at full pace while keeping close control.</p>
+<h3>Skills to master</h3>
+<ul><li>Inside-outside touches.</li><li>Stepovers.</li><li>Body feints.</li><li>Knock and go.</li><li>Double touches.</li><li>Ronaldo chop.</li><li>Elastico.</li><li>Matthews move.</li><li>Quick changes of direction.</li></ul>
+<div class="magic">Dribble with purpose – not to show off. Every touch should move you closer to goal or create an opening.</div>
+</section>
+
+<section id="speed">
+<h2>5. Speed and Movement</h2>
+<p>Your speed changes the game. You must know how to use it.</p>
+<h3>Movement principles</h3>
+<ul><li>Stay wide to receive the ball.</li><li>Attack the space behind the fullback.</li><li>Time runs into the box on crosses.</li><li>Attack the back post when the ball is on the other side.</li><li>Make diagonal runs to cut inside.</li></ul>
+<div class="formula">WIDE → ATTACK SPACE → CUT INSIDE → FINISH</div>
+</section>
+
+<section id="crossing">
+<h2>6. Crossing and Final Ball</h2>
+<p>Your crosses create the striker's goals. Accuracy is everything.</p>
+<h3>Types of crosses to master</h3>
+<ul><li>Early crosses before the defender sets.</li><li>Driven low crosses into the six-yard box.</li><li>Lofted crosses to the back post.</li><li>Whipped crosses with pace.</li><li>Cutbacks to the penalty spot.</li><li>Short combinations with the fullback.</li></ul>
+<div class="magic"><strong>Elite principle:</strong> Choose the cross based on where the strikers are, not what feels comfortable.</div>
+<div class="formula">LOOK UP → CHOOSE → DELIVER WITH PACE</div>
+</section>
+
+<section id="cutinside">
+<h2>7. Cutting Inside</h2>
+<p>Modern wingers are dangerous because they can attack both sides of the fullback.</p>
+<h3>Cutting inside principles</h3>
+<ul><li>Attack the outside first to unbalance the defender.</li><li>Cut inside on your stronger foot.</li><li>Shoot from the edge of the box.</li><li>Combine with the No. 10 or No. 8.</li><li>Play through balls for the striker.</li></ul>
+<div class="formula">ATTACK OUTSIDE → CUT INSIDE → SHOOT / PASS</div>
+</section>
+
+<section id="finishing">
+<h2>8. Finishing From Wide Areas</h2>
+<p>Modern wingers must be goal scorers. Cut inside and finish – or attack the back post and score.</p>
+<h3>Finishing skills</h3>
+<ul><li>Low driven shots across the goalkeeper.</li><li>Curled shots into the far corner.</li><li>First-time finishes on crosses.</li><li>Back-post tap-ins.</li><li>One-on-one composure.</li><li>Weak-foot finishing.</li><li>Rebound finishes.</li></ul>
+<div class="magic">Do not shoot for the sake of it. Choose the best chance.</div>
+</section>
+
+<section id="pressing">
+<h2>9. Pressing and Defensive Duties</h2>
+<p>Modern wingers defend from the front. Your pressing forces turnovers in dangerous areas.</p>
+<h3>Pressing principles</h3>
+<ul><li>Press the fullback when the ball goes to him.</li><li>Cut off the pass into midfield.</li><li>Curve your run to force the ball into a trap.</li><li>Track back and cover your fullback.</li><li>Help double up on opposition wingers.</li></ul>
+<div class="formula">PRESS → CUT LANE → WIN → COUNTER</div>
+</section>
+
+<section id="transitions">
+<h2>10. Transitions</h2>
+<h3>When your team loses the ball</h3>
+<ul><li>Counterpress immediately.</li><li>Track back into your defensive position.</li><li>Help your fullback defend the wing.</li><li>Recover into a compact shape.</li></ul>
+<h3>When your team wins the ball</h3>
+<ul><li>Sprint into space on your wing.</li><li>Attack the fullback at pace.</li><li>Combine with the striker or No. 10.</li><li>Attack the box on crosses.</li></ul>
+<div class="formula">COUNTERPRESS → RECOVER → ATTACK SPACE → DELIVER</div>
+</section>
+
+<section id="training">
+<h2>11. Individual Training Structure</h2>
+<table>
+<tr><th>Training Area</th><th>Suggested Time</th><th>Focus</th></tr>
+<tr><td>1v1 dribbling</td><td>20 min</td><td>Beating defenders with feints</td></tr>
+<tr><td>Sprinting</td><td>15 min</td><td>Acceleration, top speed</td></tr>
+<tr><td>Crossing</td><td>20 min</td><td>All types of crosses from wide areas</td></tr>
+<tr><td>Cutting inside and shooting</td><td>20 min</td><td>Finishing from the half-space</td></tr>
+<tr><td>Finishing from wide areas</td><td>15 min</td><td>Back-post and cutback finishes</td></tr>
+<tr><td>Combination play</td><td>15 min</td><td>Wall passes, overlaps with the fullback</td></tr>
+</table>
+<div class="formula">SPRINT → FEINT → CROSS → SHOOT</div>
+</section>
+
+<section id="match">
+<h2>12. Match-Day Winger Checklist</h2>
+<ul class="checklist">
+<li>Attack the fullback every chance.</li><li>Stay wide to receive the ball.</li><li>Attack the space behind the defence.</li><li>Run at the defender's front foot.</li><li>Commit to your direction.</li><li>Cross with accuracy and pace.</li><li>Mix up your crosses.</li><li>Cut inside and shoot.</li><li>Attack the back post on crosses.</li><li>Use both feet.</li><li>Press the fullback from the front.</li><li>Track back on transitions.</li><li>Help your fullback defensively.</li><li>Combine with the striker and No. 10.</li><li>Attack the box when the ball is opposite.</li><li>Take on defenders 1v1.</li><li>Stay composed in front of goal.</li><li>Score when the chance arrives.</li><li>Change the game in one moment.</li><li>Bring energy and confidence.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>13. Mistakes to Avoid</h2>
+<div class="danger">
+<h3>1. Hesitating in 1v1</h3><p>Commit to your direction – hesitation lets defenders recover.</p>
+<h3>2. Crossing without looking</h3><p>Always check where the strikers are before delivering.</p>
+<h3>3. Running out wide too early</h3><p>Attack the space first, then decide to cross or cut in.</p>
+<h3>4. Shooting from impossible angles</h3><p>Choose the best chance, not the first one.</p>
+<h3>5. Forgetting to defend</h3><p>Modern wingers defend from the front.</p>
+<h3>6. Playing the same trick</h3><p>Mix your moves to stay unpredictable.</p>
+<h3>7. Ignoring the back post</h3><p>Back-post goals are winger gold.</p>
+<h3>8. Standing still between attacks</h3><p>Movement is what creates chances.</p>
+</div>
+</section>
+
+<section id="identity">
+<h2>14. Build Your Winger Identity</h2>
+<div class="hero-box">
+<h3>Your target identity:</h3>
+<p><strong>Explosive.</strong><br>You destroy defenders with pace and skill.</p>
+<p><strong>Brave.</strong><br>You take on your fullback repeatedly.</p>
+<p><strong>Creative.</strong><br>You deliver unexpected crosses and chances.</p>
+<p><strong>Dangerous.</strong><br>You score goals and make assists.</p>
+<p><strong>Relentless.</strong><br>You press, defend and attack for 90 minutes.</p>
+</div>
+</section>
+
+<section id="formula">
+<h2>15. The Complete Winger Formula</h2>
+<div class="formula">
+RECEIVE<br>↓<br>ATTACK FULLBACK<br>↓<br>BEAT 1v1<br>↓<br>CROSS / CUT INSIDE<br>↓<br>SHOOT / ASSIST<br>↓<br>ATTACK BACK POST<br>↓<br>COUNTERPRESS<br>↓<br>TRACK BACK<br>↓<br>DO IT AGAIN
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · THE WINGER PROJECT</h2>
+<p>Attack. Beat. Deliver. Score. Press. Repeat.</p>
+<p>Terrorize fullbacks and win games from wide areas.</p>
+<a th:href="@{/playersguidance/index}"><-Return to Home Players Guide Room</a>
+</footer>
+
+</body></html>

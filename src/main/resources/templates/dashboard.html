@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Red Devils FC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="rd-dashboard-page"
+      sec:authorize="isAuthenticated()">
+
+<header class="rd-header">
+
+    <div class="rd-brand">
+        <a th:href="@{/dashboard}">
+            <img th:src="@{/images/RED_DEVILS_FC.jpg}"
+                 alt="Red Devils FC Logo"
+                 class="rd-logo">
+
+            <span>RED DEVILS FC</span>
+        </a>
+    </div>
+
+    <nav class="rd-navigation">
+
+        <a th:href="@{/dashboard}">Dashboard</a>
+
+        <a th:href="@{/players}">Players</a>
+
+        <a th:href="@{/coaches}">Coaches</a>
+
+        <a th:href="@{/teamDoctors}">Team Doctors</a>
+
+        <a th:href="@{/treasurers}">Treasurers</a>
+
+        <a th:href="@{/secretaries}">Secretaries</a>
+
+        <a th:href="@{/teamManagers}">Team Managers</a>
+
+        <a th:href="@{/chat}">Chat</a>
+
+        <a th:href="@{/contributions}"
+           sec:authorize="hasAnyRole('ADMIN','TREASURER','SECRETARY')">
+            Contributions
+        </a>
+
+        <a th:href="@{/users/manage}"
+           sec:authorize="hasRole('ADMIN')">
+            Users
+        </a>
+
+    </nav>
+
+    <div class="rd-account">
+
+        <span>
+            Welcome,
+            <strong sec:authentication="name">Username</strong>
+        </span>
+
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit" class="rd-logout-button">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<main class="rd-main">
+
+    <!-- Welcome Section -->
+    <section class="rd-hero">
+
+        <div class="rd-hero-content">
+
+            <p class="rd-eyebrow">RED DEVILS FOOTBALL CLUB</p>
+
+            <h1>Dashboard</h1>
+
+            <h2>
+                Welcome back,
+                <span sec:authentication="name">User</span>
+            </h2>
+
+            <p>
+                Manage club activities, access team information,
+                communicate with members and keep track of club operations
+                from one central platform.
+            </p>
+
+            <div class="rd-hero-actions">
+
+                <a th:href="@{/players}" class="rd-primary-button">
+                    View Players
+                </a>
+
+                <a th:href="@{/chat}" class="rd-secondary-button">
+                    Open Chat
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="rd-hero-image">
+
+            <img th:src="@{/images/RED_DEVILS_FC.jpg}"
+                 alt="Red Devils FC">
+
+        </div>
+
+    </section>
+
+
+    <!-- Quick Navigation -->
+    <section class="rd-section">
+
+        <div class="rd-section-heading">
+            <h2>Club Management</h2>
+
+            <p>
+                Access the main sections of the Red Devils FC system.
+            </p>
+        </div>
+
+        <div class="rd-card-grid">
+
+            <a th:href="@{/players}" class="rd-card">
+
+                <div class="rd-card-icon">⚽</div>
+
+                <h3>Players</h3>
+
+                <p>
+                    View player information, profiles and availability.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/coaches}" class="rd-card">
+
+                <div class="rd-card-icon">📋</div>
+
+                <h3>Coaches</h3>
+
+                <p>
+                    Access coaching staff information.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/teamDoctors}" class="rd-card">
+
+                <div class="rd-card-icon">🏥</div>
+
+                <h3>Team Doctors</h3>
+
+                <p>
+                    View information about the club medical team.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/treasurers}" class="rd-card">
+
+                <div class="rd-card-icon">💰</div>
+
+                <h3>Treasurers</h3>
+
+                <p>
+                    Access treasurer information.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/secretaries}" class="rd-card">
+
+                <div class="rd-card-icon">📝</div>
+
+                <h3>Secretaries</h3>
+
+                <p>
+                    Access club secretary information.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/teamManagers}" class="rd-card">
+
+                <div class="rd-card-icon">👥</div>
+
+                <h3>Team Managers</h3>
+
+                <p>
+                    View team management information.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/chat}" class="rd-card">
+
+                <div class="rd-card-icon">💬</div>
+
+                <h3>Club Chat</h3>
+
+                <p>
+                    Communicate with other authorized club members.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/contributions}"
+               class="rd-card"
+               sec:authorize="hasAnyRole('ADMIN','TREASURER','SECRETARY')">
+
+                <div class="rd-card-icon">💳</div>
+
+                <h3>Contributions</h3>
+
+                <p>
+                    Access club contribution records and financial activities.
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Financial Management -->
+    <section class="rd-section"
+             sec:authorize="hasAnyRole('ADMIN','TREASURER','SECRETARY')">
+
+        <div class="rd-section-heading">
+            <h2>Financial Management</h2>
+
+            <p>
+                Manage and access authorized financial operations.
+            </p>
+        </div>
+
+        <div class="rd-card-grid">
+
+            <a th:href="@{/contributions}" class="rd-card">
+
+                <div class="rd-card-icon">📊</div>
+
+                <h3>Manage Contributions</h3>
+
+                <p>
+                    View and manage club contribution records.
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Administrator Panel -->
+    <section class="rd-section rd-admin-section"
+             sec:authorize="hasRole('ADMIN')">
+
+        <div class="rd-section-heading">
+
+            <p class="rd-eyebrow">ADMINISTRATION</p>
+
+            <h2>Administrator Control Panel</h2>
+
+            <p>
+                Manage club records, staff accounts and system users.
+            </p>
+
+        </div>
+
+        <div class="rd-card-grid">
+
+            <a th:href="@{/players/manage}" class="rd-card rd-admin-card">
+
+                <div class="rd-card-icon">⚽</div>
+
+                <h3>Manage Players</h3>
+
+                <p>
+                    Add, update and manage player records.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/coaches/coachesManage}"
+               class="rd-card rd-admin-card">
+
+                <div class="rd-card-icon">📋</div>
+
+                <h3>Manage Coaches</h3>
+
+                <p>
+                    Manage coaching staff records.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/teamDoctors/teamDoctorManage}"
+               class="rd-card rd-admin-card">
+
+                <div class="rd-card-icon">🏥</div>
+
+                <h3>Manage Team Doctors</h3>
+
+                <p>
+                    Manage medical staff records.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/treasurers/manage}"
+               class="rd-card rd-admin-card">
+
+                <div class="rd-card-icon">💰</div>
+
+                <h3>Manage Treasurers</h3>
+
+                <p>
+                    Manage treasurer accounts and records.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/secretaries/manage}"
+               class="rd-card rd-admin-card">
+
+                <div class="rd-card-icon">📝</div>
+
+                <h3>Manage Secretaries</h3>
+
+                <p>
+                    Manage secretary accounts and records.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/teamManagers/manage}"
+               class="rd-card rd-admin-card">
+
+                <div class="rd-card-icon">👥</div>
+
+                <h3>Manage Team Managers</h3>
+
+                <p>
+                    Manage team manager accounts and records.
+                </p>
+
+            </a>
+
+
+            <a th:href="@{/users/manage}"
+               class="rd-card rd-admin-card">
+
+                <div class="rd-card-icon">🔐</div>
+
+                <h3>Manage System Users</h3>
+
+                <p>
+                    Manage authorized system user accounts.
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Account Information -->
+    <section class="rd-section rd-account-section">
+
+        <div class="rd-section-heading">
+            <h2>Account Information</h2>
+        </div>
+
+        <div class="rd-account-card">
+
+            <p>
+                <strong>Logged-in username:</strong>
+                <span sec:authentication="name">Username</span>
+            </p>
+
+            <p>
+                <strong>Authorities:</strong>
+                <span sec:authentication="principal.authorities">
+                    User roles
+                </span>
+            </p>
+
+            <p>
+                Your account permissions determine which system
+                operations you can access.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="rd-footer">
+
+    <p>
+        &copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span>
+        Red Devils FC. All rights reserved.
+    </p>
+
+    <p>
+        Football Management System
+    </p>
+
+</footer>
+
+</body>
+</html>

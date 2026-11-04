@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Moderation | Red Devils FC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .moderation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .moderation-table th, .moderation-table td {
+            padding: 0.85rem;
+            border-bottom: 1px solid var(--rd-gray);
+        }
+        .moderation-table th {
+            border-bottom: 2px solid var(--rd-red);
+            color: white;
+        }
+        .badge-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-deleted {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="rd-dashboard-page" sec:authorize="hasRole('ADMIN')">
+
+<header class="rd-header">
+    <a class="rd-brand" th:href="@{/dashboard}">
+        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
+        <span class="rd-brand-text">
+            <strong>RED DEVILS <span>FC</span></strong>
+            <small>MODERATION AUDIT CENTRE</small>
+        </span>
+    </a>
+    <nav class="rd-nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/chat}">Return to Chat</a>
+        <a th:href="@{/chat/admin/moderate}" class="rd-nav-active">Chat Moderation</a>
+    </nav>
+    <div class="rd-account">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="rd-logout-button">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="rd-dashboard-main">
+    <section class="rd-section">
+        <div class="rd-section-heading">
+            <div>
+                <p class="rd-eyebrow">ADMIN OVERSIGHT</p>
+                <h2>Club Chat Message Moderation</h2>
+            </div>
+            <span class="rd-section-tag">RESTRICTED ACCESS</span>
+        </div>
+
+        <div class="rd-feature-card">
+            <h3>Audit Trail & Purge Controls</h3>
+            <p style="color: var(--rd-text-muted); font-size: 0.85rem; margin-top: 0.25rem;">
+                Review all active messages and posts soft-deleted by users. Permanently purge inappropriate or prohibited content from storage.
+            </p>
+
+            <table class="moderation-table">
+                <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Sender</th>
+                    <th>Content</th>
+                    <th>Media</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="msg : ${allMessages}">
+                    <td th:text="${#temporals.format(msg.createdAt, 'yyyy-MM-dd HH:mm')}">2026-10-22 12:00</td>
+                    <td><strong th:text="${msg.senderUsername}">username</strong></td>
+                    <td th:text="${msg.content}" style="max-width: 300px; word-break: break-word;">Message text</td>
+                    <td>
+                        <span th:if="${msg.mediaFileName == null}" style="color: var(--rd-text-muted);">None</span>
+                        <a th:if="${msg.mediaFileName != null}" th:href="@{'/uploads/' + ${msg.mediaFileName}}" target="_blank" style="color: #60A5FA; text-decoration: underline;" th:text="${msg.mediaType}">MEDIA</a>
+                    </td>
+                    <td>
+                        <span th:if="${!msg.softDeleted}" class="badge-active">Active</span>
+                        <span th:if="${msg.softDeleted}" class="badge-deleted">User Deleted</span>
+                    </td>
+                    <td>
+                        <a th:href="@{'/chat/admin/purge/' + ${msg.id}}"
+                           onclick="return confirm('Are you sure you want to permanently purge this message and its media file?');"
+                           style="color: var(--rd-red); font-weight: bold; text-decoration: none;">
+                            Permanent Purge
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="rd-footer">
+    <span>RED DEVILS FC</span>
+    <span>&copy; 2026</span>
+</footer>
+</body>
+</html>

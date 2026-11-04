@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Devils FC · Number 8 Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5}
+.topbar{background:#111;padding:14px 20px;border-bottom:2px solid #c00000;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.7)}
+.topbar a.back{color:#ff6b6b;text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid #c00000;border-radius:30px;background:#1a0a0a;font-size:14px;transition:.2s}
+.topbar a.back:hover{background:#c00000;color:#fff}
+.topbar .brand{color:#fff;font-weight:900;letter-spacing:2px;font-size:16px;text-transform:uppercase}
+.topbar .brand span{color:#ff4d4d}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:60px 20px 50px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:44px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,5px 5px 0 #000;margin-bottom:15px}
+header p{font-size:19px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic}
+nav{background:#111;padding:16px 10px;position:sticky;top:64px;z-index:10;border-bottom:2px solid #a00000;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;list-style:none;max-width:1300px;margin:0 auto}
+nav a{text-decoration:none;color:#f0f0f0;font-weight:700;font-size:14px;padding:6px 12px;border-radius:30px;transition:.2s;border:1px solid transparent;text-transform:uppercase;letter-spacing:.4px}
+nav a:hover{background:#c00000;color:#fff;border-color:#ff4d4d}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+section{background:#131313;margin-bottom:30px;padding:32px 30px;border-radius:18px;border-left:8px solid #b00000;box-shadow:0 10px 25px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+h2{color:#ff4d4d;margin-bottom:22px;font-size:30px;font-weight:800;border-bottom:2px solid #6b0000;padding-bottom:8px}
+h3{margin-top:24px;margin-bottom:12px;color:#e6b3b3;font-size:21px;font-weight:700}
+h3:first-of-type{margin-top:6px}
+p{margin-bottom:14px;color:#d0d0d0}
+ul,ol{margin-left:26px;margin-bottom:18px;color:#d4d4d4}
+li{margin-bottom:8px}
+strong{color:#ff8a8a;font-weight:700}
+.hero-box{background:#1e1e1e;border-left:8px solid #c00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0f0f0}
+.hero-box strong{color:#ff6b6b}
+.magic{background:#2a1a0a;border-left:8px solid #ff8c00;padding:24px 26px;margin:24px 0;border-radius:14px;color:#ffd9b3}
+.magic strong{color:#ffb347}
+.danger{background:#2a0a0a;border-left:8px solid #d00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0c0c0}
+.danger h3{color:#ff7b7b}
+.success{background:#0d1f0d;border-left:8px solid #2e8b57;padding:24px 26px;margin:24px 0;border-radius:14px;color:#c8e6c9}
+.success strong{color:#90ee90}
+.formula{background:#000;color:#ffd966;padding:22px 24px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin:28px 0;letter-spacing:1px;border:1px solid #a00000;box-shadow:0 0 16px rgba(180,0,0,.4);font-family:'Courier New',monospace;line-height:1.9}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#1a1a1a;border-radius:12px;overflow:hidden}
+th,td{border:1px solid #3a1a1a;padding:14px 16px;text-align:left;vertical-align:top;color:#e0e0e0}
+th{background:#2b0000;color:#ffb3b3;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.8px;border-bottom:3px solid #c00000}
+td{background:#151515}
+tr:hover td{background:#1f1a1a}
+.checklist{list-style:none;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{background:#1e1e1e;margin-bottom:0;padding:12px 18px;border-radius:10px;border-left:6px solid #b00000;font-weight:500;color:#e0e0e0}
+.checklist li::before{content:"☐ ";color:#ff4d4d;font-weight:bold;margin-right:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:60px;border-top:6px solid #c00000;font-size:15px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:14px;text-shadow:2px 2px 0 #3a0000;border:none;padding:0}
+footer p{color:#a0a0a0;max-width:700px;margin:8px auto}
+footer a{color:#ff6b6b;text-decoration:none;font-weight:700;margin-top:14px;display:inline-block;padding:10px 22px;border:2px solid #c00000;border-radius:30px;transition:.2s}
+footer a:hover{background:#c00000;color:#fff}
+@media(max-width:750px){header h1{font-size:30px}section{padding:22px 18px}h2{font-size:24px}.checklist{grid-template-columns:1fr}nav{top:auto;position:relative}}
+</style>
+</head><body>
+<div class="topbar">
+    <a th:href="@{/playersguidance/index}" class="back"><-Return to Home Players Guide Room-></a>
+    <div class="brand">RED <span>DEVILS</span> FC</div>
+</div>
+
+
+<header>
+<h1>THE COMPLETE NUMBER 8 MIDFIELDER GUIDE</h1>
+<p>How to become a dominant, intelligent, creative, press-resistant, box-to-box and dangerous No. 8</p>
+</header>
+
+<nav><ul>
+<li><a href="#role">Role</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#receiving">Receiving</a></li><li><a href="#dribbling">Dribbling</a></li><li><a href="#press">Press‑Resist</a></li><li><a href="#passing">Passing</a></li><li><a href="#thirdman">Third‑Man</a></li><li><a href="#movement">Movement</a></li><li><a href="#runs">Runs</a></li><li><a href="#carrier">Carrying</a></li><li><a href="#tempo">Tempo</a></li><li><a href="#defending">Defending</a></li><li><a href="#finishing">Finishing</a></li><li><a href="#brain">Midfield Brain</a></li><li><a href="#training">Training</a></li><li><a href="#weakfoot">Both Feet</a></li><li><a href="#match">Match Checklist</a></li><li><a href="#mistakes">Mistakes</a></li><li><a href="#identity">Identity</a></li><li><a href="#formula">Formula</a></li><li><a href="#final">Mindset</a></li>
+</ul></nav>
+
+<main>
+
+<section id="role">
+<h2>1. What Is a Number 8?</h2>
+<p>The No. 8 is usually a central midfielder who operates between the defensive and attacking phases of the game.</p>
+<div class="hero-box"><strong>Your mission:</strong><p>Influence the midfield, connect defence and attack, create opportunities, contribute defensively and control the rhythm of the game.</p></div>
+<h3>A No. 8 must be able to:</h3>
+<ul><li>Receive under pressure.</li><li>Turn away from pressure.</li><li>Carry the ball forward.</li><li>Pass progressively.</li><li>Break defensive lines.</li><li>Create chances.</li><li>Score goals.</li><li>Make attacking runs.</li><li>Press opponents.</li><li>Track midfield runners.</li><li>Help the defensive midfielder.</li><li>Counterpress after losing possession.</li><li>Control tempo.</li><li>Make yourself available repeatedly.</li></ul>
+<div class="formula">RECEIVE → MOVE → BECOME AVAILABLE AGAIN</div>
+</section>
+
+<section id="attributes">
+<h2>2. The Complete No. 8 Skill Set</h2>
+<table>
+<tr><th>Area</th><th>What You Need</th></tr>
+<tr><td>Technical</td><td>First touch, passing, dribbling, turning, shooting</td></tr>
+<tr><td>Physical</td><td>Acceleration, endurance, agility, balance, strength</td></tr>
+<tr><td>Mental</td><td>Scanning, awareness, decision-making, composure</td></tr>
+<tr><td>Tactical</td><td>Positioning, movement, pressing, space recognition</td></tr>
+<tr><td>Creative</td><td>Through balls, combinations, dribbling, unexpected decisions</td></tr>
+</table>
+</section>
+
+<section id="receiving">
+<h2>3. Receiving the Ball</h2>
+<p>A dominant No. 8 should not wait for the ball and then decide what to do. The decision-making process should begin before the ball arrives.</p>
+<h3>SCAN BEFORE RECEIVING</h3>
+<ol><li>Look over your left shoulder.</li><li>Look over your right shoulder.</li><li>Identify the nearest opponent.</li><li>Identify your passing options.</li><li>Know where your next space is.</li><li>Receive with purpose.</li></ol>
+<div class="magic"><strong>Elite principle:</strong> Your first touch should solve a problem.</div>
+<h3>First-touch decisions</h3>
+<ul><li>Opponent approaching from the right → touch left.</li><li>Opponent approaching from the left → touch right.</li><li>Space ahead → touch forward.</li><li>Opponent behind → use your body to protect the ball.</li><li>Heavy pressure → play one-touch or two-touch.</li></ul>
+</section>
+
+<section id="dribbling">
+<h2>4. Become a Magician With the Ball</h2>
+<p>The goal is not to perform unnecessary tricks. The goal is to manipulate defenders.</p>
+<h3>Skills to master</h3>
+<ul><li>Body feints</li><li>Shoulder drops</li><li>Cruyff turns</li><li>La Croqueta</li><li>Inside-outside touches</li><li>Sole rolls</li><li>V-pulls</li><li>Drag-backs</li><li>Open-body turns</li><li>Half-turns</li></ul>
+<div class="magic"><strong>Remember:</strong> A skill is valuable when it creates an advantage.</div>
+<h3>The magician sequence</h3>
+<div class="formula">FEINT → MANIPULATE DEFENDER → CHANGE DIRECTION → ACCELERATE</div>
+</section>
+
+<section id="press">
+<h2>5. Become Press-Resistant</h2>
+<p>One of the most valuable qualities of an elite No. 8 is the ability to receive the ball while surrounded by opponents without panicking.</p>
+<h3>When receiving:</h3>
+<ul><li>Scan early.</li><li>Open your body.</li><li>Receive on the appropriate foot.</li><li>Use your first touch intelligently.</li><li>Protect the ball with your body.</li><li>Turn when possible.</li><li>Pass when turning is dangerous.</li></ul>
+<div class="success">The objective is to make opponents feel: <strong>"Pressing this midfielder is dangerous."</strong></div>
+</section>
+
+<section id="passing">
+<h2>6. Passing Like a Top No. 8</h2>
+<h3>Master these passes:</h3>
+<ul><li>Short one-touch passes</li><li>Two-touch combinations</li><li>Forward passes</li><li>Diagonal passes</li><li>Through balls</li><li>Switches of play</li><li>Passes into the half-space</li><li>Cutback passes</li><li>Passes around pressing players</li></ul>
+<div class="formula">FORWARD → SIDEWAYS → BACKWARD</div>
+<div class="formula">PASS → MOVE → RECEIVE AGAIN</div>
+</section>
+
+<section id="thirdman">
+<h2>7. Third-Man Combinations</h2>
+<p>Third-man combinations allow you to break defensive lines without needing to dribble through several opponents.</p>
+<div class="formula">YOU → TEAMMATE → THIRD PLAYER → BALL RETURNS INTO YOUR PATH</div>
+</section>
+
+<section id="movement">
+<h2>8. Movement and Positioning</h2>
+<h3>Play between the lines</h3>
+<p>Look for spaces between the opponent's midfield and defensive lines.</p>
+<div class="magic">"Do I follow the midfielder or protect the defence?"</div>
+<h3>Half-space</h3>
+<p>The half-space is the channel between the central area and the wing. It is extremely valuable for a No. 8.</p>
+<h3>Constant movement</h3>
+<ul><li>Move away to create space.</li><li>Move toward the ball when necessary.</li><li>Move behind midfielders.</li><li>Move into the half-space.</li><li>Move into the box at the correct moment.</li><li>Move back into midfield after attacking.</li></ul>
+</section>
+
+<section id="runs">
+<h2>9. Attacking Runs</h2>
+<h3>Timing your runs</h3>
+<ul><li>If the striker drops → attack the space behind.</li><li>If the winger stays wide → attack the half-space.</li><li>If the fullback overlaps → move inside.</li><li>If defenders focus on the striker → attack from their blind side.</li></ul>
+<div class="magic">Your objective is not merely to run more. <strong>Your objective is to arrive at the correct moment.</strong></div>
+</section>
+
+<section id="carrier">
+<h2>10. Ball Carrying</h2>
+<h3>If nobody steps up:</h3><p><strong>Keep carrying.</strong></p>
+<h3>If a midfielder steps up:</h3><p><strong>Pass around or beyond him.</strong></p>
+<h3>If a defender steps up:</h3><p><strong>Release the ball into the space behind him.</strong></p>
+<div class="formula">CARRY → ATTRACT OPPONENT → RELEASE BALL → ATTACK THE SPACE</div>
+</section>
+
+<section id="tempo">
+<h2>11. Control the Tempo</h2>
+<table>
+<tr><th>Situation</th><th>Possible Decision</th></tr>
+<tr><td>Opponent pressing aggressively</td><td>Quick combination or escape</td></tr>
+<tr><td>Space available</td><td>Carry forward</td></tr>
+<tr><td>Team needs control</td><td>Keep possession</td></tr>
+<tr><td>Opponent is disorganized</td><td>Accelerate attack</td></tr>
+<tr><td>Teammates need time</td><td>Slow the game down</td></tr>
+</table>
+<div class="success">The best midfielder does not always play fast. He plays at the correct speed.</div>
+</section>
+
+<section id="defending">
+<h2>12. Defensive Responsibilities</h2>
+<h3>You must learn to:</h3>
+<ul><li>Press intelligently.</li><li>Block passing lanes.</li><li>Track midfield runners.</li><li>Recover into midfield.</li><li>Help your No. 6.</li><li>Cover teammates when they leave their position.</li><li>Protect dangerous spaces.</li><li>Counterpress after losing possession.</li></ul>
+<div class="formula">LOSE BALL → REACT → PRESS / BLOCK PASSING LANE → RECOVER</div>
+</section>
+
+<section id="finishing">
+<h2>13. Become a Goal-Scoring No. 8</h2>
+<h3>Practice:</h3>
+<ul><li>Long-range shooting.</li><li>Low driven shots.</li><li>Curled shots.</li><li>First-time finishes.</li><li>Cutback finishes.</li><li>Rebound finishes.</li><li>Weak-foot finishing.</li><li>Arriving late into the box.</li></ul>
+</section>
+
+<section id="brain">
+<h2>14. Develop the Midfielder's Brain</h2>
+<h3>Constantly ask:</h3>
+<ul><li>Where is the space?</li><li>Where is my opponent?</li><li>Where is my teammate?</li><li>Where will the ball be in three seconds?</li><li>What happens if I move?</li><li>What happens if I stay?</li><li>Can I turn?</li><li>Can I play forward?</li><li>Can I create a numerical advantage?</li></ul>
+</section>
+
+<section id="training">
+<h2>15. No. 8 Individual Training Structure</h2>
+<table>
+<tr><th>Training Area</th><th>Suggested Time</th><th>Focus</th></tr>
+<tr><td>Ball mastery</td><td>20 min</td><td>Close control and touches</td></tr>
+<tr><td>Passing</td><td>20 min</td><td>One-touch, two-touch, progressive passing</td></tr>
+<tr><td>Receiving & scanning</td><td>20 min</td><td>Receive under pressure</td></tr>
+<tr><td>Dribbling</td><td>20 min</td><td>Feints, changes of direction, acceleration</td></tr>
+<tr><td>Finishing</td><td>20 min</td><td>Edge-of-box and late-run finishing</td></tr>
+<tr><td>Football conditioning</td><td>20–30 min</td><td>Repeated football-specific actions</td></tr>
+</table>
+<div class="formula">FEINT → CHANGE DIRECTION → EXPLODE</div>
+<div class="formula">SPRINT → RECOVER → SPRINT → CHANGE DIRECTION → RECOVER</div>
+</section>
+
+<section id="weakfoot">
+<h2>16. Develop Both Feet</h2>
+<h3>Train your weaker foot in:</h3>
+<ul><li>Short passing.</li><li>Long passing.</li><li>First touch.</li><li>Turning.</li><li>Dribbling.</li><li>Finishing.</li><li>Through balls.</li></ul>
+<div class="success">The more comfortable you become with both feet, the more directions you can escape from.</div>
+</section>
+
+<section id="match">
+<h2>17. Match-Day No. 8 Checklist</h2>
+<ul class="checklist">
+<li>Scan before receiving.</li><li>Check both shoulders.</li><li>Know where pressure is coming from.</li><li>Take purposeful first touches.</li><li>Play forward whenever appropriate.</li><li>Pass and move.</li><li>Become available again.</li><li>Carry the ball when space opens.</li><li>Break lines.</li><li>Find the half-space.</li><li>Play between the lines.</li><li>Make intelligent attacking runs.</li><li>Arrive in the box.</li><li>Shoot when the opportunity is good.</li><li>Track runners.</li><li>Help the No. 6.</li><li>Counterpress after losing possession.</li><li>Change the tempo when necessary.</li><li>Stay composed under pressure.</li><li>Keep scanning throughout the match.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>18. Mistakes to Avoid</h2>
+<div class="danger">
+<h3>1. Trying too many tricks</h3><p>Skills should create advantages, not simply entertain.</p>
+<h3>2. Passing and standing still</h3><p>Move after releasing the ball.</p>
+<h3>3. Hiding from the ball</h3><p>A dominant midfielder makes himself available.</p>
+<h3>4. Always playing sideways</h3><p>Look for opportunities to progress the ball.</p>
+<h3>5. Forcing impossible passes</h3><p>Creativity must be combined with good decision-making.</p>
+<h3>6. Forgetting defensive work</h3><p>A complete No. 8 contributes in both directions.</p>
+<h3>7. Running without purpose</h3><p>Intelligent timing is more valuable than random running.</p>
+<h3>8. Watching the ball</h3><p>Scan the entire environment.</p>
+</div>
+</section>
+
+<section id="identity">
+<h2>19. Build Your No. 8 Identity</h2>
+<div class="hero-box">
+<h3>Your target identity:</h3>
+<p><strong>Press-resistant.</strong><br>Difficult to dispossess.</p>
+<p><strong>Creative.</strong><br>Capable of producing unexpected solutions.</p>
+<p><strong>Explosive.</strong><br>Able to accelerate past pressure.</p>
+<p><strong>Intelligent.</strong><br>Sees situations before they happen.</p>
+<p><strong>Dangerous.</strong><br>Creates and scores.</p>
+</div>
+</section>
+
+<section id="formula">
+<h2>20. The Complete No. 8 Formula</h2>
+<div class="formula">
+SCAN<br>↓<br>RECEIVE<br>↓<br>CONTROL<br>↓<br>TURN / PROTECT / PASS<br>↓<br>MOVE<br>↓<br>CARRY / COMBINE / CREATE<br>↓<br>ATTACK SPACE<br>↓<br>ARRIVE IN BOX<br>↓<br>FINISH / ASSIST<br>↓<br>LOSE BALL<br>↓<br>COUNTERPRESS<br>↓<br>RECOVER<br>↓<br>DO IT AGAIN
+</div>
+</section>
+
+<section id="final">
+<h2>21. The Mindset of a Dominant No. 8</h2>
+<div class="danger">"I need to show everyone that I am a magician."</div>
+<div class="success"><strong>"I will read the game, make the right decisions, demand the ball, help my teammates and impose myself on the midfield."</strong></div>
+<div class="magic">
+<h3>FINAL PRINCIPLE</h3>
+<p><strong>Don't try to look like a magician. Become the player who makes difficult football look simple.</strong></p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · THE NUMBER 8 PROJECT</h2>
+<p>Scan. Receive. Turn. Carry. Create. Run. Defend. Finish. Repeat.</p>
+<p>Dominate the midfield through intelligence, technique and work.</p>
+<a th:href="@{/playersguidance/index}"><-Return to Home Players Guide Room</a>
+</footer>
+
+</body></html>

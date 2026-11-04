@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Players | Red Devils FC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="rd-dashboard-page" sec:authorize="hasRole('ADMIN')">
+
+<header class="rd-header">
+    <a class="rd-brand" th:href="@{/dashboard}">
+        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
+        <span class="rd-brand-text">
+            <strong>RED DEVILS <span>FC</span></strong>
+            <small>PLAYER MANAGEMENT</small>
+        </span>
+    </a>
+    <nav class="rd-nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/players}">View Players</a>
+        <a th:href="@{/players/playersManage}" class="rd-nav-active">Manage Players</a>
+    </nav>
+    <div class="rd-account">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="rd-logout-button">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="rd-dashboard-main">
+    <section class="rd-section">
+        <div class="rd-section-heading">
+            <div>
+                <p class="rd-eyebrow">ADMINISTRATION</p>
+                <h2>Squad Management</h2>
+            </div>
+            <span class="rd-section-tag">RESTRICTED ACCESS</span>
+        </div>
+
+        <!-- FILE SIZE ERROR BANNER -->
+        <div th:if="${errorMessage}" style="background: rgba(210, 20, 58, 0.2); border: 1px solid var(--rd-red); color: white; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; text-align: center;">
+            <strong th:text="${errorMessage}">File error message</strong>
+        </div>
+
+        <!-- ADD PLAYER FORM -->
+        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+            <h3>Add New Player</h3>
+            <form th:action="@{/players/add}" th:object="${playerRequest}" method="post" enctype="multipart/form-data" style="display: grid; gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <label>Username:</label>
+                    <input type="text" th:field="*{username}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Full Name:</label>
+                    <input type="text" th:field="*{fullName}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Jersey Number:</label>
+                    <input type="text" th:field="*{jerseynumber}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Position:</label>
+                    <input type="text" th:field="*{position}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Player Photo (Max 10MB):</label>
+                    <input type="file" th:field="*{image}" accept="image/*" style="width: 100%; padding: 0.5rem; color: white;">
+                </div>
+                <!--<div>
+                    <label><input type="checkbox" th:field="*{active}"> Active Status</label>
+                </div>-->
+                <button type="submit" class="rd-primary-button">Save Player</button>
+            </form>
+        </div>
+
+        <!-- PLAYERS LIST TABLE -->
+        <div class="rd-feature-card">
+            <h3>Registered Squad</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
+                <thead>
+                <tr style="border-bottom: 1px solid var(--rd-red);">
+                    <th style="padding: 0.75rem;">Photo</th>
+                    <th style="padding: 0.75rem;">Name</th>
+                    <th style="padding: 0.75rem;">Jersey</th>
+                    <th style="padding: 0.75rem;">Position</th>
+                    <th style="padding: 0.75rem;">Status</th>
+                    <th style="padding: 0.75rem;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="player : ${players}" style="border-bottom: 1px solid var(--rd-gray);">
+                    <td style="padding: 0.75rem;">
+                        <img th:if="${player.imageName != null}" th:src="@{'/uploads/' + ${player.imageName}}" alt="Photo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <span th:if="${player.imageName == null}">No Photo</span>
+                    </td>
+                    <td style="padding: 0.75rem;" th:text="${player.fullName}">Player Name</td>
+                    <td style="padding: 0.75rem;" th:text="${player.jerseynumber}">10</td>
+                    <td style="padding: 0.75rem;" th:text="${player.position}">Midfielder</td>
+                    <td style="padding: 0.75rem;" th:text="${player.active ? 'Active' : 'Inactive'}">Active</td>
+                    <td style="padding: 0.75rem;">
+                        <a th:href="@{'/players/delete/' + ${player.id}}" style="color: var(--rd-red); text-decoration: none; font-weight: bold;">Delete</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="rd-footer">
+    <span>RED DEVILS FC</span>
+    <span>&copy; 2026</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http:www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Devils FC · Fullback Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5}
+.topbar{background:#111;padding:14px 20px;border-bottom:2px solid #c00000;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.7)}
+.topbar a.back{color:#ff6b6b;text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid #c00000;border-radius:30px;background:#1a0a0a;font-size:14px;letter-spacing:.5px;transition:.2s}
+.topbar a.back:hover{background:#c00000;color:#fff}
+.topbar .brand{color:#fff;font-weight:900;letter-spacing:2px;font-size:16px;text-transform:uppercase}
+.topbar .brand span{color:#ff4d4d}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:60px 20px 50px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:44px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,5px 5px 0 #000;margin-bottom:15px}
+header p{font-size:19px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic}
+nav{background:#111;padding:16px 10px;position:sticky;top:64px;z-index:10;border-bottom:2px solid #a00000;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;list-style:none;max-width:1300px;margin:0 auto}
+nav a{text-decoration:none;color:#f0f0f0;font-weight:700;font-size:14px;padding:6px 12px;border-radius:30px;transition:.2s;border:1px solid transparent;text-transform:uppercase;letter-spacing:.4px}
+nav a:hover{background:#c00000;color:#fff;border-color:#ff4d4d}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+section{background:#131313;margin-bottom:30px;padding:32px 30px;border-radius:18px;border-left:8px solid #b00000;box-shadow:0 10px 25px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+h2{color:#ff4d4d;margin-bottom:22px;font-size:30px;font-weight:800;border-bottom:2px solid #6b0000;padding-bottom:8px}
+h3{margin-top:24px;margin-bottom:12px;color:#e6b3b3;font-size:21px;font-weight:700}
+h3:first-of-type{margin-top:6px}
+p{margin-bottom:14px;color:#d0d0d0}
+ul,ol{margin-left:26px;margin-bottom:18px;color:#d4d4d4}
+li{margin-bottom:8px}
+strong{color:#ff8a8a;font-weight:700}
+.hero-box{background:#1e1e1e;border-left:8px solid #c00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0f0f0}
+.hero-box strong{color:#ff6b6b}
+.magic{background:#2a1a0a;border-left:8px solid #ff8c00;padding:24px 26px;margin:24px 0;border-radius:14px;color:#ffd9b3}
+.magic strong{color:#ffb347}
+.danger{background:#2a0a0a;border-left:8px solid #d00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0c0c0}
+.danger h3{color:#ff7b7b}
+.success{background:#0d1f0d;border-left:8px solid #2e8b57;padding:24px 26px;margin:24px 0;border-radius:14px;color:#c8e6c9}
+.success strong{color:#90ee90}
+.formula{background:#000;color:#ffd966;padding:22px 24px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin:28px 0;letter-spacing:1px;border:1px solid #a00000;box-shadow:0 0 16px rgba(180,0,0,.4);font-family:'Courier New',monospace;line-height:1.9}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#1a1a1a;border-radius:12px;overflow:hidden}
+th,td{border:1px solid #3a1a1a;padding:14px 16px;text-align:left;vertical-align:top;color:#e0e0e0}
+th{background:#2b0000;color:#ffb3b3;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.8px;border-bottom:3px solid #c00000}
+td{background:#151515}
+tr:hover td{background:#1f1a1a}
+.checklist{list-style:none;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{background:#1e1e1e;margin-bottom:0;padding:12px 18px;border-radius:10px;border-left:6px solid #b00000;font-weight:500;color:#e0e0e0}
+.checklist li::before{content:"☐ ";color:#ff4d4d;font-weight:bold;margin-right:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:60px;border-top:6px solid #c00000;font-size:15px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:14px;text-shadow:2px 2px 0 #3a0000;border:none;padding:0}
+footer p{color:#a0a0a0;max-width:700px;margin:8px auto}
+footer a{color:#ff6b6b;text-decoration:none;font-weight:700;margin-top:14px;display:inline-block;padding:10px 22px;border:2px solid #c00000;border-radius:30px;transition:.2s}
+footer a:hover{background:#c00000;color:#fff}
+@media(max-width:750px){header h1{font-size:30px}section{padding:22px 18px}h2{font-size:24px}.checklist{grid-template-columns:1fr}nav{top:auto;position:relative}}
+</style>
+</head><body>
+<div class="topbar">
+    <a th:href="@{/playersguidance/index}" class="back"><-Return to Home Players Guide Room-></a>
+    <div class="brand">RED <span>DEVILS</span> FC</div>
+</div>
+
+<header>
+<h1>THE COMPLETE FULLBACK GUIDE</h1>
+<p>How to become a two-way, overlapping, defensively dominant and attacking fullback</p>
+</header>
+
+<nav><ul>
+<li><a href="#role">Role</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#defending">Defending</a></li><li><a href="#1v1">1v1</a></li><li><a href="#positioning">Positioning</a></li><li><a href="#overlap">Overlap</a></li><li><a href="#crossing">Crossing</a></li><li><a href="#build">Build-Up</a></li><li><a href="#transitions">Transitions</a></li><li><a href="#setpieces">Set Pieces</a></li><li><a href="#training">Training</a></li><li><a href="#match">Match Checklist</a></li><li><a href="#mistakes">Mistakes</a></li><li><a href="#identity">Identity</a></li><li><a href="#formula">Formula</a></li>
+</ul></nav>
+
+<main>
+
+<section id="role">
+<h2>1. What Is a Modern Fullback?</h2>
+<p>A fullback is no longer just a defender. In the modern game, fullbacks defend the wing, join build-up, overlap wingers, deliver crosses and contribute in both boxes.</p>
+<div class="hero-box"><strong>Your mission:</strong><p>Lock down your wing defensively, provide width and overlaps in attack, and be a constant outlet in build-up play.</p></div>
+<h3>A complete fullback must be able to:</h3>
+<ul><li>Defend 1v1 against wingers.</li><li>Defend crosses and back-post runs.</li><li>Track runners into the box.</li><li>Block crosses and shots.</li><li>Win aerial duels at the back post.</li><li>Provide width in possession.</li><li>Overlap and underlap.</li><li>Deliver accurate crosses and cutbacks.</li><li>Support the winger and striker.</li><li>Recover sprint after attacking.</li><li>Play with both feet in build-up.</li><li>Win second balls in midfield.</li></ul>
+<div class="formula">DEFEND → SUPPORT → OVERLAP → DELIVER → RECOVER</div>
+</section>
+
+<section id="attributes">
+<h2>2. The Complete Fullback Skill Set</h2>
+<table>
+<tr><th>Area</th><th>What You Need</th></tr>
+<tr><td>Technical</td><td>First touch, crossing, passing, tackling, dribbling</td></tr>
+<tr><td>Physical</td><td>Stamina, acceleration, speed, agility, strength</td></tr>
+<tr><td>Mental</td><td>Concentration, positioning, awareness, discipline</td></tr>
+<tr><td>Tactical</td><td>Overlap timing, recovery runs, pressing angles</td></tr>
+<tr><td>Attacking</td><td>Crossing, cutbacks, overlaps, combinations</td></tr>
+</table>
+</section>
+
+<section id="defending">
+<h2>3. Defending as a Fullback</h2>
+<p>Defending is the foundation. The best attacking fullbacks are trusted because they defend first.</p>
+<h3>Defensive principles</h3>
+<ul><li>Stay on your toes – never flat-footed.</li><li>Show the winger inside into traffic or down the line – choose one and commit.</li><li>Stay goal-side of your opponent.</li><li>Keep a low, balanced stance when 1v1.</li><li>Do not dive into tackles – delay, contain, wait.</li><li>Track back-post runners at all times.</li><li>Defend crosses with your body between attacker and goal.</li></ul>
+<div class="magic"><strong>Rule:</strong> Delay beats diving in. Contain the winger until help arrives.</div>
+</section>
+
+<section id="1v1">
+<h2>4. Defending 1v1</h2>
+<p>Wingers will test you all game. Your body shape and patience decide the duel.</p>
+<h3>Techniques</h3>
+<ul><li>Approach at an angle – never straight on.</li><li>Stay low, knees bent, arms out for balance.</li><li>Watch the ball, not the feet.</li><li>Do not commit until the winger touches the ball.</li><li>Jockey sideways rather than diving forward.</li><li>Only tackle when you can win cleanly.</li></ul>
+<div class="danger"><h3>Mistakes to avoid</h3><p>Do not dive in near your own box. One mistake can lead directly to a goal.</p></div>
+<div class="formula">JOCKEY → PATIENT → FORCE → TACKLE</div>
+</section>
+
+<section id="positioning">
+<h2>5. Positioning</h2>
+<p>Great fullbacks are always in the right place, whether defending, supporting or attacking.</p>
+<h3>Defensive positioning</h3>
+<ul><li>Stay goal-side of the ball and the winger.</li><li>Tuck in when the ball is on the opposite side.</li><li>Cover the back post when the ball is on the far side.</li><li>Hold the defensive line with your centre-backs.</li></ul>
+<h3>Attacking positioning</h3>
+<ul><li>Push high when the team is in the final third.</li><li>Stay wide to stretch the opposition.</li><li>Provide a passing angle for the winger.</li><li>Become an outlet for switches of play.</li></ul>
+<div class="formula">WIDTH → DEPTH → ANGLES → OVERLAP</div>
+</section>
+
+<section id="overlap">
+<h2>6. Overlapping and Underlapping</h2>
+<p>The overlap is one of the most dangerous tools a fullback has.</p>
+<h3>Overlap timing</h3>
+<ul><li>Start your run when the winger receives the ball facing forward.</li><li>Arrive at pace, but not too early.</li><li>Time your run to receive just beyond the defender.</li><li>Stay wide until you can be played into space.</li></ul>
+<h3>Underlap</h3>
+<ul><li>Attack the inside channel when the winger stays wide.</li><li>Enter the half-space to create overloads.</li><li>Arrive between the opposition fullback and centre-back.</li></ul>
+<div class="magic"><strong>Rule:</strong> A great overlap is worth more than ten lazy runs.</div>
+</section>
+
+<section id="crossing">
+<h2>7. Crossing and Final Ball</h2>
+<p>The fullback is one of the main creators of goals from wide areas.</p>
+<h3>Types of crosses to master</h3>
+<ul><li>Early crosses before the defender sets.</li><li>Driven low crosses into the six-yard box.</li><li>Cutbacks to the penalty spot.</li><li>Lofted crosses to the back post.</li><li>Whipped crosses with pace.</li><li>Short combinations with the winger.</li></ul>
+<div class="magic"><strong>Elite principle:</strong> Choose the type of cross based on where the strikers are, not what feels comfortable.</div>
+<div class="formula">LOOK UP → CHOOSE → DELIVER WITH PACE</div>
+</section>
+
+<section id="build">
+<h2>8. Build-Up Play</h2>
+<p>Modern fullbacks are essential in build-up. You create width and passing options when the team plays out from the back.</p>
+<h3>Build-up principles</h3>
+<ul><li>Stay wide when the ball is on your side.</li><li>Tuck inside when the ball is on the other side.</li><li>Become an option to receive from the centre-back or goalkeeper.</li><li>Play forward first – only recycle when necessary.</li><li>Combine with the winger and central midfielder.</li></ul>
+<div class="formula">WIDTH → ANGLE → RECEIVE → PROGRESS</div>
+</section>
+
+<section id="transitions">
+<h2>9. Transitions</h2>
+<p>The fullback is critical in both attacking and defensive transitions.</p>
+<h3>When your team loses the ball</h3>
+<ul><li>Sprint back immediately.</li><li>Recover the defensive line first.</li><li>Track the winger or overlapping runner.</li><li>Delay until the team recovers shape.</li></ul>
+<h3>When your team wins the ball</h3>
+<ul><li>Push forward into space immediately.</li><li>Offer a wide outlet for the counter.</li><li>Support the winger on the overlap.</li><li>Attack the back post on crosses.</li></ul>
+<div class="formula">RECOVER → DEFEND → COUNTER → SUPPORT</div>
+</section>
+
+<section id="setpieces">
+<h2>10. Set Pieces</h2>
+<p>Fullbacks play a key role in both attacking and defensive set pieces.</p>
+<h3>Defensive corners</h3>
+<ul><li>Mark the back-post attacker or zone.</li><li>Win the first header if possible.</li><li>Clear to the widest safe area.</li></ul>
+<h3>Attacking corners</h3>
+<ul><li>Stay outside the box for the short option.</li><li>Attack the back post if assigned.</li><li>Stay back for defensive cover.</li></ul>
+</section>
+
+<section id="training">
+<h2>11. Individual Training Structure</h2>
+<table>
+<tr><th>Training Area</th><th>Suggested Time</th><th>Focus</th></tr>
+<tr><td>1v1 defending</td><td>20 min</td><td>Body shape, jockeying, tackling</td></tr>
+<tr><td>Crossing</td><td>20 min</td><td>All types of crosses and cutbacks</td></tr>
+<tr><td>Sprint recovery</td><td>15 min</td><td>Short bursts, recovery sprints</td></tr>
+<tr><td>Build-up passing</td><td>15 min</td><td>Angles and receiving from centre-backs</td></tr>
+<tr><td>Overlap drills</td><td>15 min</td><td>Timing, pace, delivery</td></tr>
+<tr><td>Weak-foot work</td><td>15 min</td><td>Crossing and passing on both sides</td></tr>
+</table>
+<h3>Specific drills</h3>
+<ul><li>1v1 wing duels (attack vs defend).</li><li>Overlap + cross repetition.</li><li>Crossing on the run.</li><li>Recovery sprint after overlap.</li><li>Passing and receiving under pressure.</li></ul>
+<div class="formula">SPRINT → DEFEND → OVERLAP → CROSS → RECOVER</div>
+</section>
+
+<section id="match">
+<h2>12. Match-Day Fullback Checklist</h2>
+<ul class="checklist">
+<li>Defend 1v1 with patience.</li><li>Stay goal-side of your winger.</li><li>Do not dive into tackles.</li><li>Track back-post runners.</li><li>Stay wide in build-up.</li><li>Tuck in when the ball is far.</li><li>Overlap with perfect timing.</li><li>Cross with purpose and pace.</li><li>Use both feet.</li><li>Attack the back post on crosses.</li><li>Recover sprint after every attack.</li><li>Communicate with your winger.</li><li>Support the midfielder on the inside.</li><li>Block crosses in your own box.</li><li>Win aerial duels at the back post.</li><li>Push forward on counter-attacks.</li><li>Stay disciplined positionally.</li><li>Keep your energy for the full 90.</li><li>Watch the offside line.</li><li>Lead by example.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>13. Mistakes to Avoid</h2>
+<div class="danger">
+<h3>1. Diving in on wingers</h3><p>Stay patient and jockey until the tackle is safe.</p>
+<h3>2. Forgetting the back post</h3><p>Back-post goals ruin teams that forget their defensive duties.</p>
+<h3>3. Crossing without looking</h3><p>Always check where the strikers are before delivering.</p>
+<h3>4. Overlapping too early</h3><p>Time the run so you arrive with the ball, not before it.</p>
+<h3>5. Not recovering after an attack</h3><p>Sprint back immediately to cover your wing.</p>
+<h3>6. Playing everything down the line</h3><p>Mix short combinations, overlaps and underlaps.</p>
+<h3>7. Ignoring the winger's movement</h3><p>Communicate constantly with your winger.</p>
+<h3>8. Running out of energy by minute 60</h3><p>Build your endurance so you can attack and defend for 90 minutes.</p>
+</div>
+</section>
+
+<section id="identity">
+<h2>14. Build Your Fullback Identity</h2>
+<p>Choose the profile that fits your strengths and train to become elite at it.</p>
+<div class="hero-box">
+<h3>Your target identity:</h3>
+<p><strong>Relentless.</strong><br>Never stops running up and down your wing.</p>
+<p><strong>Defensively solid.</strong><br>Wingers hate playing against you.</p>
+<p><strong>Creative.</strong><br>Crosses and cutbacks that produce goals.</p>
+<p><strong>Disciplined.</strong><br>Always in the right place.</p>
+<p><strong>Two-footed.</strong><br>Comfortable defending and attacking on either side.</p>
+</div>
+</section>
+
+<section id="formula">
+<h2>15. The Complete Fullback Formula</h2>
+<div class="formula">
+DEFEND<br>↓<br>RECOVER SHAPE<br>↓<br>SUPPORT BUILD-UP<br>↓<br>WIDTH / OVERLAP<br>↓<br>CROSS / CUTBACK<br>↓<br>ATTACK BACK POST<br>↓<br>LOSE BALL<br>↓<br>SPRINT BACK<br>↓<br>DEFEND AGAIN<br>↓<br>DO IT AGAIN
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · THE FULLBACK PROJECT</h2>
+<p>Defend. Support. Overlap. Deliver. Recover. Repeat.</p>
+<p>Dominate the wing on both sides of the ball.</p>
+<a th:href="@{/playersguidance/index}"><-Return to Home Players Guide Room</a>
+</footer>
+
+</body></html>

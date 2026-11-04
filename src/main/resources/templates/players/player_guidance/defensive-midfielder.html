@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Devils FC · Defensive Midfielder Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5}
+.topbar{background:#111;padding:14px 20px;border-bottom:2px solid #c00000;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.7)}
+.topbar a.back{color:#ff6b6b;text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid #c00000;border-radius:30px;background:#1a0a0a;font-size:14px;transition:.2s}
+.topbar a.back:hover{background:#c00000;color:#fff}
+.topbar .brand{color:#fff;font-weight:900;letter-spacing:2px;font-size:16px;text-transform:uppercase}
+.topbar .brand span{color:#ff4d4d}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:60px 20px 50px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:44px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,5px 5px 0 #000;margin-bottom:15px}
+header p{font-size:19px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic}
+nav{background:#111;padding:16px 10px;position:sticky;top:64px;z-index:10;border-bottom:2px solid #a00000;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;list-style:none;max-width:1300px;margin:0 auto}
+nav a{text-decoration:none;color:#f0f0f0;font-weight:700;font-size:14px;padding:6px 12px;border-radius:30px;transition:.2s;border:1px solid transparent;text-transform:uppercase;letter-spacing:.4px}
+nav a:hover{background:#c00000;color:#fff;border-color:#ff4d4d}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+section{background:#131313;margin-bottom:30px;padding:32px 30px;border-radius:18px;border-left:8px solid #b00000;box-shadow:0 10px 25px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+h2{color:#ff4d4d;margin-bottom:22px;font-size:30px;font-weight:800;border-bottom:2px solid #6b0000;padding-bottom:8px}
+h3{margin-top:24px;margin-bottom:12px;color:#e6b3b3;font-size:21px;font-weight:700}
+h3:first-of-type{margin-top:6px}
+p{margin-bottom:14px;color:#d0d0d0}
+ul,ol{margin-left:26px;margin-bottom:18px;color:#d4d4d4}
+li{margin-bottom:8px}
+strong{color:#ff8a8a;font-weight:700}
+.hero-box{background:#1e1e1e;border-left:8px solid #c00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0f0f0}
+.hero-box strong{color:#ff6b6b}
+.magic{background:#2a1a0a;border-left:8px solid #ff8c00;padding:24px 26px;margin:24px 0;border-radius:14px;color:#ffd9b3}
+.magic strong{color:#ffb347}
+.danger{background:#2a0a0a;border-left:8px solid #d00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0c0c0}
+.danger h3{color:#ff7b7b}
+.success{background:#0d1f0d;border-left:8px solid #2e8b57;padding:24px 26px;margin:24px 0;border-radius:14px;color:#c8e6c9}
+.success strong{color:#90ee90}
+.formula{background:#000;color:#ffd966;padding:22px 24px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin:28px 0;letter-spacing:1px;border:1px solid #a00000;box-shadow:0 0 16px rgba(180,0,0,.4);font-family:'Courier New',monospace;line-height:1.9}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#1a1a1a;border-radius:12px;overflow:hidden}
+th,td{border:1px solid #3a1a1a;padding:14px 16px;text-align:left;vertical-align:top;color:#e0e0e0}
+th{background:#2b0000;color:#ffb3b3;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.8px;border-bottom:3px solid #c00000}
+td{background:#151515}
+tr:hover td{background:#1f1a1a}
+.checklist{list-style:none;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{background:#1e1e1e;margin-bottom:0;padding:12px 18px;border-radius:10px;border-left:6px solid #b00000;font-weight:500;color:#e0e0e0}
+.checklist li::before{content:"☐ ";color:#ff4d4d;font-weight:bold;margin-right:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:60px;border-top:6px solid #c00000;font-size:15px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:14px;text-shadow:2px 2px 0 #3a0000;border:none;padding:0}
+footer p{color:#a0a0a0;max-width:700px;margin:8px auto}
+footer a{color:#ff6b6b;text-decoration:none;font-weight:700;margin-top:14px;display:inline-block;padding:10px 22px;border:2px solid #c00000;border-radius:30px;transition:.2s}
+footer a:hover{background:#c00000;color:#fff}
+@media(max-width:750px){header h1{font-size:30px}section{padding:22px 18px}h2{font-size:24px}.checklist{grid-template-columns:1fr}nav{top:auto;position:relative}}
+</style>
+</head><body>
+<div class="topbar">
+    <a th:href="@{/playersguidance/index}" class="back"><-Return to Home Players Guide Room-></a>
+    <div class="brand">RED <span>DEVILS</span> FC</div>
+</div>
+
+<header>
+<h1>THE COMPLETE DEFENSIVE MIDFIELDER GUIDE</h1>
+<p>How to become a dominant, intelligent, ball-winning and controlling No. 6</p>
+</header>
+
+<nav><ul>
+<li><a href="#role">Role</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#screening">Screening</a></li><li><a href="#pressing">Pressing</a></li><li><a href="#tackling">Tackling</a></li><li><a href="#interceptions">Interceptions</a></li><li><a href="#receiving">Receiving</a></li><li><a href="#passing">Passing</a></li><li><a href="#tempo">Tempo</a></li><li><a href="#transitions">Transitions</a></li><li><a href="#training">Training</a></li><li><a href="#match">Match Checklist</a></li><li><a href="#mistakes">Mistakes</a></li><li><a href="#identity">Identity</a></li><li><a href="#formula">Formula</a></li>
+</ul></nav>
+
+<main>
+
+<section id="role">
+<h2>1. What Is a Defensive Midfielder?</h2>
+<p>The No. 6 is the shield in front of the defence and the first passer of the attack. You win the ball back, protect the back four, and dictate the rhythm of the team.</p>
+<div class="hero-box"><strong>Your mission:</strong><p>Protect the defence, break up opponent attacks, win the ball back, and start attacks with composure and intelligence.</p></div>
+<h3>A complete No. 6 must be able to:</h3>
+<ul><li>Screen the space in front of the centre-backs.</li><li>Win the ball back with clean tackles.</li><li>Read danger before it develops.</li><li>Intercept passes into strikers.</li><li>Win aerial duels in midfield.</li><li>Press intelligently without leaving gaps.</li><li>Receive under pressure from the goalkeeper.</li><li>Pass forward and break lines.</li><li>Control tempo under pressure.</li><li>Communicate constantly with the back line.</li><li>Cover for overlapping fullbacks.</li><li>Be the safety net for the whole team.</li></ul>
+<div class="formula">SCREEN → READ → WIN → PROTECT → DISTRIBUTE</div>
+</section>
+
+<section id="attributes">
+<h2>2. The Complete No. 6 Skill Set</h2>
+<table>
+<tr><th>Area</th><th>What You Need</th></tr>
+<tr><td>Technical</td><td>Tackling, interception, passing, first touch, composure</td></tr>
+<tr><td>Physical</td><td>Endurance, strength, agility, balance, acceleration</td></tr>
+<tr><td>Mental</td><td>Reading, awareness, discipline, composure, decision-making</td></tr>
+<tr><td>Tactical</td><td>Positioning, screening, pressing, covering</td></tr>
+<tr><td>Leadership</td><td>Communication, organization, calmness</td></tr>
+</table>
+</section>
+
+<section id="screening">
+<h2>3. Screening the Defence</h2>
+<p>Your first job is to protect the centre-backs by occupying dangerous space in front of them.</p>
+<h3>Screening principles</h3>
+<ul><li>Stay central – never drift too wide.</li><li>Stand between the ball and the centre-backs.</li><li>Occupy the space around the strikers' feet.</li><li>Block the passes into the striker's feet.</li><li>Move across the pitch with the ball.</li><li>Stay compact with the back line.</li></ul>
+<div class="magic"><strong>Rule:</strong> If the striker receives the ball easily, you were not screening properly.</div>
+</section>
+
+<section id="pressing">
+<h2>4. Intelligent Pressing</h2>
+<p>Pressing as a No. 6 is about angles, timing and discipline – never wild running.</p>
+<h3>Pressing principles</h3>
+<ul><li>Press when the opponent's touch is heavy.</li><li>Approach at an angle to cut off the pass option.</li><li>Press together with the team, not alone.</li><li>Know when to press and when to hold position.</li><li>Do not leave the centre of the pitch open.</li><li>Communicate with the No. 8 and No. 10.</li></ul>
+<div class="formula">TRIGGER → ANGLE → APPROACH → WIN / CONTAIN</div>
+</section>
+
+<section id="tackling">
+<h2>5. Tackling</h2>
+<p>Clean tackles are a No. 6's signature. Reckless tackles cost the team.</p>
+<h3>Tackling techniques</h3>
+<ul><li>Stay low, knees bent, arms out.</li><li>Watch the ball, not the player's body.</li><li>Win the ball first, then contact the player.</li><li>Time the challenge with the opponent's touch.</li><li>Use the block tackle most of the time.</li><li>Only slide when you are certain to win the ball.</li></ul>
+<div class="danger"><h3>Mistakes to avoid</h3><p>Do not lunge in the middle of the park. A missed tackle there opens the whole pitch for the opponent.</p></div>
+<div class="formula">APPROACH → WATCH → TIME → WIN → RECOVER</div>
+</section>
+
+<section id="interceptions">
+<h2>6. Interceptions</h2>
+<p>Great No. 6s win the ball without tackling. Reading the pass is worth more than a tackle.</p>
+<h3>Interception principles</h3>
+<ul><li>Watch the passer's body shape.</li><li>Read the weight and direction of the pass.</li><li>Anticipate before the pass leaves the foot.</li><li>Step in front of the receiver early.</li><li>Recover the ball with your first touch.</li></ul>
+<div class="magic"><strong>Elite principle:</strong> The best defensive midfielders win the ball before the opponent even receives it.</div>
+</section>
+
+<section id="receiving">
+<h2>7. Receiving the Ball</h2>
+<p>You receive the ball more than anyone in the team. Composure is non-negotiable.</p>
+<h3>Receiving principles</h3>
+<ul><li>Scan before receiving from the goalkeeper or centre-backs.</li><li>Open your body to see the whole pitch.</li><li>Take a purposeful first touch.</li><li>Protect the ball with your body.</li><li>Turn when you have space, pass when you do not.</li><li>Stay calm – panicking loses games.</li></ul>
+<div class="formula">SCAN → RECEIVE → OPEN → DECIDE → DELIVER</div>
+</section>
+
+<section id="passing">
+<h2>8. Passing and Distribution</h2>
+<p>The No. 6 is the first passer of the attack. Your decisions set the rhythm of the whole team.</p>
+<h3>Types of passes to master</h3>
+<ul><li>Short one-touch passes under pressure.</li><li>Line-breaking passes into the No. 8 or No. 10.</li><li>Switch passes to the far fullback.</li><li>Passes to the striker's feet.</li><li>Passes into space behind the defence.</li><li>Recycling possession when necessary.</li></ul>
+<div class="formula">LOOK FORWARD → PLAY FORWARD → RECYCLE WHEN NEEDED</div>
+<div class="magic"><strong>Rule:</strong> Your job is to keep the ball moving and progressive.</div>
+</section>
+
+<section id="tempo">
+<h2>9. Controlling Tempo</h2>
+<p>A great No. 6 controls the rhythm of the whole team.</p>
+<table>
+<tr><th>Situation</th><th>Decision</th></tr>
+<tr><td>Opponent pressing aggressively</td><td>Play quick, safe combinations</td></tr>
+<tr><td>Space ahead</td><td>Play forward quickly</td></tr>
+<tr><td>Team tired</td><td>Slow the tempo, keep possession</td></tr>
+<tr><td>Opponent disorganized</td><td>Accelerate the attack</td></tr>
+<tr><td>Teammates out of position</td><td>Hold the ball, wait for shape</td></tr>
+</table>
+<div class="success">The best No. 6 does not always play fast. He plays at the correct speed for the team.</div>
+</section>
+
+<section id="transitions">
+<h2>10. Transitions</h2>
+<p>You are critical in both attacking and defensive transitions.</p>
+<h3>When your team loses the ball</h3>
+<ul><li>React immediately – counterpress or drop.</li><li>Slow the counter-attack.</li><li>Cover the space behind the fullbacks.</li><li>Organize the team back into shape.</li></ul>
+<h3>When your team wins the ball</h3>
+<ul><li>Look forward first.</li><li>Find the No. 8 or No. 10 in space.</li><li>Support the counter-attack from behind.</li><li>Only recycle if forward is impossible.</li></ul>
+<div class="formula">REACT → PRESS OR DROP → WIN → PLAY FORWARD</div>
+</section>
+
+<section id="training">
+<h2>11. Individual Training Structure</h2>
+<table>
+<tr><th>Training Area</th><th>Suggested Time</th><th>Focus</th></tr>
+<tr><td>Screen and positioning</td><td>15 min</td><td>Reading passes, blocking lanes</td></tr>
+<tr><td>Tackling and 1v1</td><td>20 min</td><td>Clean tackles, body shape</td></tr>
+<tr><td>Interceptions</td><td>15 min</td><td>Reading passes, stepping in</td></tr>
+<tr><td>Passing under pressure</td><td>20 min</td><td>Short, line-breaking, switching</td></tr>
+<tr><td>Receiving drills</td><td>15 min</td><td>First touch, turning, opening</td></tr>
+<tr><td>Endurance</td><td>20 min</td><td>Repeated recovery sprints, sustained effort</td></tr>
+</table>
+<h3>Specific drills</h3>
+<ul><li>1v1 tackling drills.</li><li>Passing through a press.</li><li>Screen and intercept repetitions.</li><li>Receiving from the goalkeeper under pressure.</li><li>Long diagonal switch passes.</li></ul>
+<div class="formula">SCREEN → WIN → RECEIVE → PASS → SCREEN</div>
+</section>
+
+<section id="match">
+<h2>12. Match-Day No. 6 Checklist</h2>
+<ul class="checklist">
+<li>Screen the space in front of the centre-backs.</li><li>Stay central – never drift too wide.</li><li>Read the game before the ball arrives.</li><li>Win the ball back with clean tackles.</li><li>Intercept passes into the strikers.</li><li>Press with discipline.</li><li>Scan before receiving from the back.</li><li>Open your body to see the pitch.</li><li>Play forward first.</li><li>Control tempo when needed.</li><li>Support the fullbacks when they overlap.</li><li>Cover the No. 8 when he attacks.</li><li>Counterpress after losing the ball.</li><li>Slow the counter-attack.</li><li>Communicate with the back line.</li><li>Organize the team's shape.</li><li>Stay calm under pressure.</li><li>Recycle possession when necessary.</li><li>Keep your discipline positionally.</li><li>Lead the team from the base of midfield.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>13. Mistakes to Avoid</h2>
+<div class="danger">
+<h3>1. Diving into tackles</h3><p>Patience and angles win more duels than recklessness.</p>
+<h3>2. Leaving the centre open</h3><p>Your job is to protect the middle – never abandon it.</p>
+<h3>3. Panicking on the ball</h3><p>Composure is the No. 6's greatest weapon.</p>
+<h3>4. Playing every ball sideways</h3><p>Look forward first.</p>
+<h3>5. Pressing alone</h3><p>Press with the team, not on your own.</p>
+<h3>6. Losing the striker between the lines</h3><p>Always know where your opponent is.</p>
+<h3>7. Running out of energy</h3><p>Build your endurance – the No. 6 runs more than anyone.</p>
+<h3>8. Ignoring the goalkeeper</h3><p>You are his protector and outlet.</p>
+</div>
+</section>
+
+<section id="identity">
+<h2>14. Build Your No. 6 Identity</h2>
+<p>Choose the type of No. 6 you want to become and train to become elite at it.</p>
+<div class="hero-box">
+<h3>Your target identity:</h3>
+<p><strong>Protector.</strong><br>You guard the back line like a wall.</p>
+<p><strong>Intelligent.</strong><br>You read the game before danger arrives.</p>
+<p><strong>Clean.</strong><br>You win the ball without giving away fouls.</p>
+<p><strong>Composed.</strong><br>You never panic under pressure.</p>
+<p><strong>Leader.</strong><br>You control the tempo and shape of the team.</p>
+</div>
+</section>
+
+<section id="formula">
+<h2>15. The Complete No. 6 Formula</h2>
+<div class="formula">
+SCREEN<br>↓<br>READ<br>↓<br>WIN / INTERCEPT<br>↓<br>RECEIVE<br>↓<br>OPEN & SCAN<br>↓<br>PLAY FORWARD<br>↓<br>CONTROL TEMPO<br>↓<br>COVER<br>↓<br>DO IT AGAIN
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · THE NO. 6 PROJECT</h2>
+<p>Screen. Win. Receive. Distribute. Control. Repeat.</p>
+<p>Anchor the midfield with intelligence and composure.</p>
+<a th:href="@{/playersguidance/index}"><-Return to Home Players Guide Room</a>
+</footer>
+
+</body></html>

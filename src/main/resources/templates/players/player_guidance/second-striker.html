@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Devils FC · Second Striker Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5}
+.topbar{background:#111;padding:14px 20px;border-bottom:2px solid #c00000;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.7)}
+.topbar a.back{color:#ff6b6b;text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid #c00000;border-radius:30px;background:#1a0a0a;font-size:14px;transition:.2s}
+.topbar a.back:hover{background:#c00000;color:#fff}
+.topbar .brand{color:#fff;font-weight:900;letter-spacing:2px;font-size:16px;text-transform:uppercase}
+.topbar .brand span{color:#ff4d4d}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:60px 20px 50px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:44px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,5px 5px 0 #000;margin-bottom:15px}
+header p{font-size:19px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic}
+nav{background:#111;padding:16px 10px;position:sticky;top:64px;z-index:10;border-bottom:2px solid #a00000;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;list-style:none;max-width:1300px;margin:0 auto}
+nav a{text-decoration:none;color:#f0f0f0;font-weight:700;font-size:14px;padding:6px 12px;border-radius:30px;transition:.2s;border:1px solid transparent;text-transform:uppercase;letter-spacing:.4px}
+nav a:hover{background:#c00000;color:#fff;border-color:#ff4d4d}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+section{background:#131313;margin-bottom:30px;padding:32px 30px;border-radius:18px;border-left:8px solid #b00000;box-shadow:0 10px 25px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+h2{color:#ff4d4d;margin-bottom:22px;font-size:30px;font-weight:800;border-bottom:2px solid #6b0000;padding-bottom:8px}
+h3{margin-top:24px;margin-bottom:12px;color:#e6b3b3;font-size:21px;font-weight:700}
+h3:first-of-type{margin-top:6px}
+p{margin-bottom:14px;color:#d0d0d0}
+ul,ol{margin-left:26px;margin-bottom:18px;color:#d4d4d4}
+li{margin-bottom:8px}
+strong{color:#ff8a8a;font-weight:700}
+.hero-box{background:#1e1e1e;border-left:8px solid #c00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0f0f0}
+.hero-box strong{color:#ff6b6b}
+.magic{background:#2a1a0a;border-left:8px solid #ff8c00;padding:24px 26px;margin:24px 0;border-radius:14px;color:#ffd9b3}
+.magic strong{color:#ffb347}
+.danger{background:#2a0a0a;border-left:8px solid #d00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0c0c0}
+.danger h3{color:#ff7b7b}
+.success{background:#0d1f0d;border-left:8px solid #2e8b57;padding:24px 26px;margin:24px 0;border-radius:14px;color:#c8e6c9}
+.success strong{color:#90ee90}
+.formula{background:#000;color:#ffd966;padding:22px 24px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin:28px 0;letter-spacing:1px;border:1px solid #a00000;box-shadow:0 0 16px rgba(180,0,0,.4);font-family:'Courier New',monospace;line-height:1.9}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#1a1a1a;border-radius:12px;overflow:hidden}
+th,td{border:1px solid #3a1a1a;padding:14px 16px;text-align:left;vertical-align:top;color:#e0e0e0}
+th{background:#2b0000;color:#ffb3b3;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.8px;border-bottom:3px solid #c00000}
+td{background:#151515}
+tr:hover td{background:#1f1a1a}
+.checklist{list-style:none;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{background:#1e1e1e;margin-bottom:0;padding:12px 18px;border-radius:10px;border-left:6px solid #b00000;font-weight:500;color:#e0e0e0}
+.checklist li::before{content:"☐ ";color:#ff4d4d;font-weight:bold;margin-right:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:60px;border-top:6px solid #c00000;font-size:15px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:14px;text-shadow:2px 2px 0 #3a0000;border:none;padding:0}
+footer p{color:#a0a0a0;max-width:700px;margin:8px auto}
+footer a{color:#ff6b6b;text-decoration:none;font-weight:700;margin-top:14px;display:inline-block;padding:10px 22px;border:2px solid #c00000;border-radius:30px;transition:.2s}
+footer a:hover{background:#c00000;color:#fff}
+@media(max-width:750px){header h1{font-size:30px}section{padding:22px 18px}h2{font-size:24px}.checklist{grid-template-columns:1fr}nav{top:auto;position:relative}}
+</style>
+</head><body>
+<div class="topbar">
+    <a th:href="@{/playersguidance/index}" class="back"><-Return to Home Players Guide Room-></a>
+    <div class="brand">RED <span>DEVILS</span> FC</div>
+</div>
+
+<header>
+<h1>THE COMPLETE SECOND STRIKER GUIDE</h1>
+<p>How to become a complete, creative, linking and goal-scoring second striker</p>
+</header>
+
+<nav><ul>
+<li><a href="#role">Role</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#receiving">Receiving</a></li><li><a href="#linking">Linking Play</a></li><li><a href="#movement">Movement</a></li><li><a href="#runs">Runs</a></li><li><a href="#finishing">Finishing</a></li><li><a href="#combination">Combinations</a></li><li><a href="#pressing">Pressing</a></li><li><a href="#transitions">Transitions</a></li><li><a href="#training">Training</a></li><li><a href="#match">Match Checklist</a></li><li><a href="#mistakes">Mistakes</a></li><li><a href="#identity">Identity</a></li><li><a href="#formula">Formula</a></li>
+</ul></nav>
+
+<main>
+
+<section id="role">
+<h2>1. What Is a Second Striker?</h2>
+<p>The second striker is a hybrid – part No. 10, part No. 9. You link midfield and attack, drop into space, combine with the main striker and score goals.</p>
+<div class="hero-box"><strong>Your mission:</strong><p>Connect midfield and attack, create space for the main striker, arrive in the box at the right moment and score goals.</p></div>
+<h3>A complete second striker must be able to:</h3>
+<ul><li>Receive between the lines.</li><li>Link with the No. 10 and No. 9.</li><li>Drop deep to receive.</li><li>Spin in behind the defence.</li><li>Attack the box at the right moment.</li><li>Create chances for the striker.</li><li>Score goals regularly.</li><li>Press the opposition's build-up.</li><li>Track back into midfield.</li><li>Win aerial duels when needed.</li><li>Combine with the wingers.</li><li>Change positions fluidly with the No. 9.</li></ul>
+<div class="formula">LINK → DROP → SPIN → ARRIVE → SCORE</div>
+</section>
+
+<section id="attributes">
+<h2>2. The Complete Second Striker Skill Set</h2>
+<table>
+<tr><th>Area</th><th>What You Need</th></tr>
+<tr><td>Technical</td><td>First touch, passing, dribbling, shooting, finishing</td></tr>
+<tr><td>Physical</td><td>Acceleration, agility, stamina, strength, aerial</td></tr>
+<tr><td>Mental</td><td>Vision, movement, timing, decision-making</td></tr>
+<tr><td>Tactical</td><td>Between the lines, combination play, pressing</td></tr>
+<tr><td>Creative</td><td>Through balls, one-twos, unpredictable movement</td></tr>
+</table>
+</section>
+
+<section id="receiving">
+<h2>3. Receiving Between the Lines</h2>
+<p>Your primary space is between the opposition's midfield and defence.</p>
+<h3>Receiving principles</h3>
+<ul><li>Scan before the ball arrives.</li><li>Open your body to face forward.</li><li>Take your first touch away from pressure.</li><li>Turn when the space is behind you.</li><li>Play one-touch when pressured.</li><li>Protect the ball when surrounded.</li></ul>
+<div class="magic"><strong>Rule:</strong> Receive forward. Turn. Attack.</div>
+</section>
+
+<section id="linking">
+<h2>4. Linking Play</h2>
+<p>You are the bridge between midfield and attack. Your link play decides how the whole team attacks.</p>
+<h3>Linking principles</h3>
+<ul><li>Drop short to receive from the No. 8 or No. 10.</li><li>Play quick one-twos to break lines.</li><li>Hold the ball up to let the team advance.</li><li>Combine with the main striker to break defences.</li><li>Switch the point of attack when needed.</li></ul>
+<div class="formula">DROP → RECEIVE → COMBINE → RELEASE</div>
+</section>
+
+<section id="movement">
+<h2>5. Movement</h2>
+<p>Your movement creates space for yourself and for the main striker.</p>
+<h3>Movement principles</h3>
+<ul><li>Move opposite to the main striker.</li><li>Drop short to pull defenders out of position.</li><li>Spin in behind when the defender steps up.</li><li>Move into the half-space to combine.</li><li>Attack the box when the ball is wide.</li><li>Stay constantly active – never static.</li></ul>
+<div class="magic">Movement is your greatest weapon. Make the defender choose – and then punish the choice.</div>
+</section>
+
+<section id="runs">
+<h2>6. Attacking Runs</h2>
+<h3>Timing your runs</h3>
+<ul><li>If the striker drops → attack the space behind.</li><li>If the striker stays high → drop into the pocket.</li><li>If the winger crosses → attack the front post.</li><li>If the winger cuts inside → attack the back post.</li><li>If the No. 10 receives → run behind the defence.</li></ul>
+<div class="formula">READ THE RUN → TIME YOUR MOVE → ARRIVE IN SPACE</div>
+</section>
+
+<section id="finishing">
+<h2>7. Finishing and Goalscoring</h2>
+<p>You must be dangerous in front of goal. Every chance should be a goal.</p>
+<h3>Finishing skills</h3>
+<ul><li>First-time finishes in the box.</li><li>Low driven shots.</li><li>Curled shots into the far corner.</li><li>One-on-one composure.</li><li>Rebound finishes.</li><li>Weak-foot finishing.</li><li>Back-post tap-ins.</li><li>Volleys and half-volleys.</li></ul>
+<div class="magic">Be ruthless. Take the chance before the goalkeeper reacts.</div>
+</section>
+
+<section id="combination">
+<h2>8. Combinations With the Main Striker</h2>
+<p>The relationship between the two strikers is your biggest weapon.</p>
+<h3>Combination patterns</h3>
+<ul><li>One-two through the defence.</li><li>Striker drops – you spin behind.</li><li>You drop – striker stays high.</li><li>You receive wide – striker attacks the box.</li><li>Both stay central – stretch the centre-backs.</li></ul>
+<div class="formula">COMBINE → MOVE → RECEIVE → FINISH</div>
+</section>
+
+<section id="pressing">
+<h2>9. Pressing and Defensive Duties</h2>
+<p>Defence starts with the strikers.</p>
+<h3>Pressing principles</h3>
+<ul><li>Press the centre-back who receives the ball.</li><li>Cut off the pass into midfield.</li><li>Curve your run to force the ball into a trap.</li><li>Communicate with the main striker.</li><li>Drop into midfield when the team defends deep.</li></ul>
+<div class="formula">PRESS → CUT LANE → WIN → COUNTER</div>
+</section>
+
+<section id="transitions">
+<h2>10. Transitions</h2>
+<h3>When your team loses the ball</h3>
+<ul><li>Counterpress immediately.</li><li>Drop into midfield to block passing lanes.</li><li>Track the deepest midfielder.</li><li>Stay available for the counter.</li></ul>
+<h3>When your team wins the ball</h3>
+<ul><li>Sprint into space behind the defence.</li><li>Demand the ball between the lines.</li><li>Combine quickly with the striker.</li><li>Attack the box on crosses.</li></ul>
+<div class="formula">COUNTERPRESS → RECOVER → RUN → SCORE</div>
+</section>
+
+<section id="training">
+<h2>11. Individual Training Structure</h2>
+<table>
+<tr><th>Training Area</th><th>Suggested Time</th><th>Focus</th></tr>
+<tr><td>Receiving under pressure</td><td>15 min</td><td>Turning, protecting, opening</td></tr>
+<tr><td>Combination play</td><td>20 min</td><td>One-twos, lay-offs, link play</td></tr>
+<tr><td>Movement drills</td><td>15 min</td><td>Dropping, spinning, timing</td></tr>
+<tr><td>Finishing</td><td>20 min</td><td>First-time, low, curled</td></tr>
+<tr><td>Sprinting</td><td>15 min</td><td>Acceleration, running in behind</td></tr>
+<tr><td>Aerial work</td><td>10 min</td><td>Hold up play, heading</td></tr>
+</table>
+<div class="formula">DROP → COMBINE → SPIN → FINISH</div>
+</section>
+
+<section id="match">
+<h2>12. Match-Day Second Striker Checklist</h2>
+<ul class="checklist">
+<li>Scan before receiving.</li><li>Open your body between the lines.</li><li>Drop short to create space.</li><li>Spin in behind when possible.</li><li>Combine with the main striker.</li><li>Link with the No. 10.</li><li>Attack the box on crosses.</li><li>Attack the back post.</li><li>Finish first-time when possible.</li><li>Use both feet.</li><li>Press the centre-back with the striker.</li><li>Cut off passing lanes.</li><li>Counterpress after losing the ball.</li><li>Track the deepest midfielder.</li><li>Change positions with the No. 9.</li><li>Stay active – never static.</li><li>Arrive in the box at the right moment.</li><li>Take your chances with ruthlessness.</li><li>Support the wingers on crosses.</li><li>Lead the attack with intelligence.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>13. Mistakes to Avoid</h2>
+<div class="danger">
+<h3>1. Standing still between the lines</h3><p>Movement is what creates chances.</p>
+<h3>2. Dropping too deep</h3><p>You must still arrive in the box.</p>
+<h3>3. Forcing passes</h3><p>Choose the right moment.</p>
+<h3>4. Receiving with your back to goal too often</h3><p>Open your body to see forward.</p>
+<h3>5. Ignoring the main striker</h3><p>You two are a partnership – work together.</p>
+<h3>6. Not pressing</h3><p>Defence starts with the strikers.</p>
+<h3>7. Shooting from impossible angles</h3><p>Choose the best chance.</p>
+<h3>8. Running without purpose</h3><p>Every run should have a clear aim.</p>
+</div>
+</section>
+
+<section id="identity">
+<h2>14. Build Your Second Striker Identity</h2>
+<div class="hero-box">
+<h3>Your target identity:</h3>
+<p><strong>Intelligent.</strong><br>You find space others miss.</p>
+<p><strong>Linking.</strong><br>You connect midfield and attack.</p>
+<p><strong>Dangerous.</strong><br>You arrive in the box at the perfect time.</p>
+<p><strong>Creative.</strong><br>You combine to break defences.</p>
+<p><strong>Ruthless.</strong><br>You take your chances.</p>
+</div>
+</section>
+
+<section id="formula">
+<h2>15. The Complete Second Striker Formula</h2>
+<div class="formula">
+DROP<br>↓<br>RECEIVE<br>↓<br>COMBINE<br>↓<br>SPIN / RUN<br>↓<br>ATTACK THE BOX<br>↓<br>FINISH / ASSIST<br>↓<br>COUNTERPRESS<br>↓<br>DROP AGAIN<br>↓<br>DO IT AGAIN
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · THE SECOND STRIKER PROJECT</h2>
+<p>Link. Move. Combine. Arrive. Score. Repeat.</p>
+<p>Bridge midfield and attack with intelligence and ruthlessness.</p>
+<a th:href="@{/playersguidance/index}"><-Return to Home Players Guide Room</a>
+</footer>
+
+</body></html>

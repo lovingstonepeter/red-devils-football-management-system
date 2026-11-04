@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Red Devils FC · Goalkeeper Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.7;background:#0a0a0a;color:#e5e5e5}
+.topbar{background:#111;padding:14px 20px;border-bottom:2px solid #c00000;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.7)}
+.topbar a.back{color:#ff6b6b;text-decoration:none;font-weight:700;padding:8px 16px;border:2px solid #c00000;border-radius:30px;background:#1a0a0a;font-size:14px;letter-spacing:.5px;transition:.2s}
+.topbar a.back:hover{background:#c00000;color:#fff}
+.topbar .brand{color:#fff;font-weight:900;letter-spacing:2px;font-size:16px;text-transform:uppercase}
+.topbar .brand span{color:#ff4d4d}
+header{background:linear-gradient(145deg,#1a1a1a 0%,#2a0a0a 100%);color:#fff;text-align:center;padding:60px 20px 50px;border-bottom:4px solid #c00000;box-shadow:0 6px 12px rgba(0,0,0,.6)}
+header h1{font-size:44px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #8b0000,5px 5px 0 #000;margin-bottom:15px}
+header p{font-size:19px;max-width:900px;margin:auto;color:#e0b0b0;font-style:italic}
+nav{background:#111;padding:16px 10px;position:sticky;top:64px;z-index:10;border-bottom:2px solid #a00000;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+nav ul{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;list-style:none;max-width:1300px;margin:0 auto}
+nav a{text-decoration:none;color:#f0f0f0;font-weight:700;font-size:14px;padding:6px 12px;border-radius:30px;transition:.2s;border:1px solid transparent;text-transform:uppercase;letter-spacing:.4px}
+nav a:hover{background:#c00000;color:#fff;border-color:#ff4d4d}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+section{background:#131313;margin-bottom:30px;padding:32px 30px;border-radius:18px;border-left:8px solid #b00000;box-shadow:0 10px 25px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+h2{color:#ff4d4d;margin-bottom:22px;font-size:30px;font-weight:800;border-bottom:2px solid #6b0000;padding-bottom:8px}
+h3{margin-top:24px;margin-bottom:12px;color:#e6b3b3;font-size:21px;font-weight:700}
+h3:first-of-type{margin-top:6px}
+p{margin-bottom:14px;color:#d0d0d0}
+ul,ol{margin-left:26px;margin-bottom:18px;color:#d4d4d4}
+li{margin-bottom:8px}
+strong{color:#ff8a8a;font-weight:700}
+.hero-box{background:#1e1e1e;border-left:8px solid #c00000;padding:24px 26px;margin:24px 0;border-radius:14px;box-shadow:0 4px 12px rgba(180,0,0,.25);color:#f0f0f0}
+.hero-box strong{color:#ff6b6b}
+.magic{background:#2a1a0a;border-left:8px solid #ff8c00;padding:24px 26px;margin:24px 0;border-radius:14px;color:#ffd9b3}
+.magic strong{color:#ffb347}
+.danger{background:#2a0a0a;border-left:8px solid #d00000;padding:24px 26px;margin:24px 0;border-radius:14px;color:#f0c0c0}
+.danger h3{color:#ff7b7b}
+.success{background:#0d1f0d;border-left:8px solid #2e8b57;padding:24px 26px;margin:24px 0;border-radius:14px;color:#c8e6c9}
+.success strong{color:#90ee90}
+.formula{background:#000;color:#ffd966;padding:22px 24px;border-radius:12px;font-size:18px;font-weight:700;text-align:center;margin:28px 0;letter-spacing:1px;border:1px solid #a00000;box-shadow:0 0 16px rgba(180,0,0,.4);font-family:'Courier New',monospace;line-height:1.9;word-break:break-word}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#1a1a1a;border-radius:12px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.6)}
+th,td{border:1px solid #3a1a1a;padding:14px 16px;text-align:left;vertical-align:top;color:#e0e0e0}
+th{background:#2b0000;color:#ffb3b3;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.8px;border-bottom:3px solid #c00000}
+td{background:#151515}
+tr:hover td{background:#1f1a1a}
+.checklist{list-style:none;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.checklist li{background:#1e1e1e;margin-bottom:0;padding:12px 18px;border-radius:10px;border-left:6px solid #b00000;font-weight:500;color:#e0e0e0}
+.checklist li::before{content:"☐ ";color:#ff4d4d;font-weight:bold;margin-right:6px}
+footer{text-align:center;padding:50px 20px 40px;background:#050505;color:#b0b0b0;margin-top:60px;border-top:6px solid #c00000;font-size:15px}
+footer h2{color:#ff4d4d;font-size:28px;margin-bottom:14px;text-shadow:2px 2px 0 #3a0000;border:none;padding:0}
+footer p{color:#a0a0a0;max-width:700px;margin:8px auto}
+footer a{color:#ff6b6b;text-decoration:none;font-weight:700;margin-top:14px;display:inline-block;padding:10px 22px;border:2px solid #c00000;border-radius:30px;transition:.2s}
+footer a:hover{background:#c00000;color:#fff}
+@media(max-width:750px){header h1{font-size:30px}header p{font-size:15px}section{padding:22px 18px}h2{font-size:24px}.checklist{grid-template-columns:1fr}nav{top:auto;position:relative}}
+</style>
+</head><body>
+
+<div class="topbar">
+<a th:href="@{/playersguidance/index}" class="back"><-Return to Home Players Guide Room-></a>
+<div class="brand">RED <span>DEVILS</span> FC</div>
+</div>
+
+<header>
+<h1>THE COMPLETE GOALKEEPER GUIDE</h1>
+<p>How to become a commanding, shot-stopping, sweeper-keeper and leader from the back</p>
+</header>
+
+<nav><ul>
+<li><a href="#role">Role</a></li>
+<li><a href="#attributes">Attributes</a></li>
+<li><a href="#positioning">Positioning</a></li>
+<li><a href="#shotstopping">Shot-Stopping</a></li>
+<li><a href="#handling">Handling</a></li>
+<li><a href="#distribution">Distribution</a></li>
+<li><a href="#sweeper">Sweeper</a></li>
+<li><a href="#communication">Communication</a></li>
+<li><a href="#setpieces">Set Pieces</a></li>
+<li><a href="#mentality">Mentality</a></li>
+<li><a href="#training">Training</a></li>
+<li><a href="#match">Match Checklist</a></li>
+<li><a href="#mistakes">Mistakes</a></li>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#formula">Formula</a></li>
+</ul></nav>
+
+<main>
+
+<section id="role">
+<h2>1. What Is a Modern Goalkeeper?</h2>
+<p>The goalkeeper is the last line of defence, the first line of attack, and the eyes of the whole team. A modern keeper must stop shots, command the box, sweep behind the defence and start attacks with confidence.</p>
+<div class="hero-box"><strong>Your mission:</strong><p>Keep the ball out of the net, organize the defence, control the tempo of build-up, and give your team confidence to play high and brave.</p></div>
+<h3>A complete goalkeeper must be able to:</h3>
+<ul><li>Stop low, mid and high shots.</li><li>Save with hands and feet.</li><li>Catch and punch crosses.</li><li>Command the six-yard box.</li><li>Sweep behind a high line.</li><li>Play short and long passes accurately.</li><li>Stay composed under pressure.</li><li>Communicate constantly with the back line.</li><li>Start counter-attacks quickly.</li><li>Lead the team emotionally.</li></ul>
+<div class="formula">READ → SET → SAVE → RECOVER → DISTRIBUTE</div>
+</section>
+
+<section id="attributes">
+<h2>2. The Complete Goalkeeper Skill Set</h2>
+<table>
+<tr><th>Area</th><th>What You Need</th></tr>
+<tr><td>Technical</td><td>Handling, diving, footwork, distribution, kicking</td></tr>
+<tr><td>Physical</td><td>Agility, reflexes, explosiveness, height, core strength</td></tr>
+<tr><td>Mental</td><td>Concentration, bravery, composure, decision-making</td></tr>
+<tr><td>Tactical</td><td>Positioning, reading the game, sweeping, organizing</td></tr>
+<tr><td>Leadership</td><td>Communication, presence, emotional control</td></tr>
+</table>
+</section>
+
+<section id="positioning">
+<h2>3. Positioning and Footwork</h2>
+<p>Great saves often come from great starting positions. Bad positioning forces impossible dives.</p>
+<h3>Basic rules</h3>
+<ul><li>Stand on the bisector between the ball and the centre of the goal.</li><li>Be slightly off your line to cut the angle.</li><li>Keep your weight on your toes – never flat-footed.</li><li>Adjust with small steps, not big lunges.</li><li>Stay connected to your posts and the crossbar.</li></ul>
+<div class="magic"><strong>Set position:</strong> Feet shoulder-width, knees bent, hands ready, weight forward, eyes on the ball.</div>
+<h3>Angle cutting</h3>
+<p>For 1v1 situations, rush out at an angle to make yourself big and narrow the shooting angle. Slow down as you get close so you stay balanced.</p>
+<div class="formula">BISECTOR → ANGLE → SMALL STEPS → SET</div>
+</section>
+
+<section id="shotstopping">
+<h2>4. Shot-Stopping</h2>
+<p>Shot-stopping is your primary job. Every save starts with the eyes and the feet.</p>
+<h3>Key techniques</h3>
+<ul><li>Watch the ball from the moment it leaves the foot.</li><li>Set your feet just before the strike.</li><li>Dive with the hand nearest the ball leading.</li><li>Push off the correct foot to reach low shots.</li><li>Use strong hands – parry wide of the goal, not back into the box.</li><li>Recover to your feet immediately after a save.</li></ul>
+<div class="magic"><strong>Rule:</strong> Save wide, not central. Parry away from danger, never into the middle of the goalmouth.</div>
+<h3>Types of shots to master</h3>
+<table>
+<tr><th>Shot Type</th><th>Focus</th></tr>
+<tr><td>Low driven</td><td>Fast footwork, strong low dive, hands behind ball</td></tr>
+<tr><td>Curled / bending</td><td>Read the flight early, stay tall, adjust late</td></tr>
+<tr><td>One-on-one</td><td>Stay big, delay the dive, commit at the right moment</td></tr>
+<tr><td>Rebounds</td><td>Recover quickly, stay on your toes</td></tr>
+<tr><td>Volleys and half-volleys</td><td>React fast, punch clear if in traffic</td></tr>
+</table>
+</section>
+
+<section id="handling">
+<h2>5. Handling and Catching</h2>
+<p>Safe handling builds team confidence. Every catch should feel like a save.</p>
+<h3>Techniques to master</h3>
+<ul><li>W-catch for shots straight at you.</li><li>Cup catch for chest-height shots.</li><li>Basket catch for high balls from crosses.</li><li>Parry wide for power shots you cannot hold.</li><li>Punch clear in crowded areas.</li><li>Smother at feet for through balls.</li></ul>
+<div class="success">A goalkeeper who catches cleanly gives the whole team calm. Spilled balls create chaos.</div>
+</section>
+
+<section id="distribution">
+<h2>6. Distribution</h2>
+<p>Your distribution starts attacks. Modern keepers must be comfortable both short and long.</p>
+<h3>Short distribution</h3>
+<ul><li>Play to centre-backs in build-up.</li><li>Use the free man when pressed.</li><li>Keep passes on the ground when possible.</li><li>Be composed – do not rush the pass.</li></ul>
+<h3>Long distribution</h3>
+<ul><li>Driven kicks to the strikers' channel.</li><li>High kicks to a target man.</li><li>Throws to fullbacks and wingers for quick transitions.</li><li>Volleys from the hands for counter-attacks.</li></ul>
+<div class="formula">LOOK → CHOOSE → DELIVER → RESET</div>
+<div class="magic"><strong>Elite principle:</strong> Your distribution should make the opponent choose between pressing high and defending deep – but never comfortably do both.</div>
+</section>
+
+<section id="sweeper">
+<h2>7. The Sweeper-Keeper</h2>
+<p>Playing with a high line requires a keeper who can defend outside the box.</p>
+<h3>Key skills</h3>
+<ul><li>Read through balls early.</li><li>Stand at the edge of your box when the ball is far away.</li><li>Be brave – come out to clear with head or feet.</li><li>Sweep wide when defenders get beaten.</li><li>Communicate so defenders know when to drop.</li></ul>
+<div class="danger"><h3>Mistakes to avoid</h3><p>Do not rush out if a defender can clearly recover. Only sweep when you are certain you arrive first.</p></div>
+<div class="formula">READ → DECIDE → ATTACK THE BALL → CLEAR → RESET</div>
+</section>
+
+<section id="communication">
+<h2>8. Communication and Organisation</h2>
+<p>You are the only player who sees the whole pitch. Your voice is your second pair of eyes.</p>
+<h3>What to say</h3>
+<ul><li>"Keeper's!" – claim the ball.</li><li>"Away!" – clear it.</li><li>"Man on!" – warn a teammate.</li><li>"Time!" – tell them to slow down.</li><li>"Line!" – push the back line up.</li><li>"Drop!" – get behind the ball.</li><li>"Turn!" – start the counter-attack.</li></ul>
+<div class="magic"><strong>Rule:</strong> Speak first, correct second, praise always.</div>
+</section>
+
+<section id="setpieces">
+<h2>9. Set Pieces</h2>
+<p>Set pieces are your biggest opportunity to control the game.</p>
+<h3>Corners and crosses</h3>
+<ul><li>Decide early: catch, punch or stay.</li><li>Attack the ball at the highest point.</li><li>Punch clear to the far side of the box.</li><li>Use your voice to assign markers.</li></ul>
+<h3>Free kicks</h3>
+<ul><li>Set the wall from the ball, not the goal.</li><li>Cover the post you are responsible for.</li><li>Watch for short options and lifts.</li></ul>
+<h3>Penalties</h3>
+<ul><li>Stay tall and delay your dive.</li><li>Watch the standing foot and hips.</li><li>Hold your ground – let them commit first.</li></ul>
+</section>
+
+<section id="mentality">
+<h2>10. The Keeper's Mind</h2>
+<p>The goalkeeper's mental strength is tested every game. Mistakes are magnified but so is leadership.</p>
+<h3>Develop:</h3>
+<ul><li>Short memory after mistakes.</li><li>Ruthless concentration for 90 minutes.</li><li>Bravery in physical situations.</li><li>Calmness when pressed in build-up.</li><li>Positive body language after conceding.</li><li>Responsibility – never blame teammates.</li></ul>
+<div class="success">Elite keepers do not just stop shots. They change how the whole team plays.</div>
+</section>
+
+<section id="training">
+<h2>11. Individual Training Structure</h2>
+<table>
+<tr><th>Training Area</th><th>Suggested Time</th><th>Focus</th></tr>
+<tr><td>Footwork and movement</td><td>15 min</td><td>Small steps, shuffles, set position</td></tr>
+<tr><td>Shot-stopping</td><td>25 min</td><td>Low, mid, high saves from varied angles</td></tr>
+<tr><td>Crosses and handling</td><td>20 min</td><td>Catch, punch, claim, communication</td></tr>
+<tr><td>Distribution</td><td>20 min</td><td>Short build-up, long kicks, throws</td></tr>
+<tr><td>Sweeper drills</td><td>15 min</td><td>1v1 outside box, through balls</td></tr>
+<tr><td>Reaction and reflexes</td><td>15 min</td><td>Close-range reactions, rebounds</td></tr>
+</table>
+<h3>Specific drills</h3>
+<ul><li>Wall-ball reaction drills.</li><li>Diving technique repetitions (low, mid, high).</li><li>Cross-claiming in traffic.</li><li>1v1 rushes with the ball.</li><li>Short and long pass patterns.</li></ul>
+<div class="formula">FOOTWORK → SET → SAVE → RECOVER → DISTRIBUTE</div>
+</section>
+
+<section id="match">
+<h2>12. Match-Day Goalkeeper Checklist</h2>
+<ul class="checklist">
+<li>Warm up hands and feet early.</li><li>Watch opponents' shooting patterns.</li><li>Stand on the bisector every time.</li><li>Communicate constantly.</li><li>Claim every ball you can reach.</li><li>Parry wide, not central.</li><li>Recover to your feet after every save.</li><li>Sweep when certain.</li><li>Stay calm in build-up.</li><li>Start attacks quickly with throws.</li><li>Organize the wall at free kicks.</li><li>Assign markers at corners.</li><li>Reset after mistakes.</li><li>Lead with body language.</li><li>Stay switched on until the final whistle.</li><li>Praise your defenders.</li><li>Read the game before the ball arrives.</li><li>Keep your feet alive at all times.</li><li>Trust your training.</li><li>Never stop talking.</li>
+</ul>
+</section>
+
+<section id="mistakes">
+<h2>13. Mistakes to Avoid</h2>
+<div class="danger">
+<h3>1. Standing flat-footed</h3><p>You cannot react quickly without active feet.</p>
+<h3>2. Parrying back into danger</h3><p>Always push the ball wide of the goal or over the bar.</p>
+<h3>3. Rushing out without certainty</h3><p>Only sweep when you can clearly win the ball.</p>
+<h3>4. Silent goalkeeping</h3><p>The keeper must be the loudest voice on the pitch.</p>
+<h3>5. Slow distribution</h3><p>Quick throws and kicks create counter-attacks.</p>
+<h3>6. Thinking too long after a mistake</h3><p>Next action is more important than the last one.</p>
+<h3>7. Ignoring the bisector</h3><p>Bad positioning makes easy saves impossible.</p>
+<h3>8. Trying to catch everything in traffic</h3><p>Punch clear when safety matters most.</p>
+</div>
+</section>
+
+<section id="identity">
+<h2>14. Build Your Goalkeeper Identity</h2>
+<p>Choose the type of keeper you want to be and train to be elite at it.</p>
+<div class="hero-box">
+<h3>Your target identity:</h3>
+<p><strong>Commanding.</strong><br>Owns the box and the whole defensive line.</p>
+<p><strong>Composed.</strong><br>Plays under pressure without panic.</p>
+<p><strong>Reactive.</strong><br>Saves shots other keepers cannot reach.</p>
+<p><strong>Sweeping.</strong><br>Covers space behind a high defensive line.</p>
+<p><strong>Leading.</strong><br>Sets the tone for the entire team.</p>
+</div>
+</section>
+
+<section id="formula">
+<h2>15. The Complete Goalkeeper Formula</h2>
+<div class="formula">
+READ<br>↓<br>SET FEET<br>↓<br>ATTACK THE BALL<br>↓<br>SAVE / CLAIM / CLEAR<br>↓<br>RECOVER<br>↓<br>COMMUNICATE<br>↓<br>DISTRIBUTE<br>↓<br>RESET<br>↓<br>DO IT AGAIN
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>RED DEVILS FC · THE GOALKEEPER PROJECT</h2>
+<p>Read. Set. Save. Recover. Communicate. Distribute. Reset. Repeat.</p>
+<p>Command the box with presence, calm and courage.</p>
+<a th:href="@{/playersguidance/index}"><-Return to Home Players Guide Room-></a>
+</footer>
+
+</body></html>

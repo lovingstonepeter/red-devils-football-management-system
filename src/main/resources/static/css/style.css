@@ -1,0 +1,329 @@
+:root {
+    --rd-red: #D2143A;
+    --rd-dark-red: #9B0E2A;
+    --rd-black: #0F1015;
+    --rd-charcoal: #181A22;
+    --rd-gray: #2A2E3D;
+    --rd-text-muted: #94A3B8;
+    --rd-white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body.rd-dashboard-page {
+    background-color: var(--rd-black);
+    color: var(--rd-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.rd-header {
+    background-color: var(--rd-charcoal);
+    border-bottom: 2px solid var(--rd-red);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.rd-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--rd-white);
+}
+
+.rd-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--rd-red);
+}
+
+.rd-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.rd-brand-text strong {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.rd-brand-text strong span {
+    color: var(--rd-red);
+}
+
+.rd-brand-text small {
+    font-size: 0.7rem;
+    color: var(--rd-text-muted);
+}
+
+.rd-nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.rd-nav a {
+    color: var(--rd-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.rd-nav a:hover, .rd-nav a.rd-nav-active {
+    color: var(--rd-red);
+}
+
+.rd-account {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rd-account-label {
+    font-size: 0.75rem;
+    color: var(--rd-text-muted);
+}
+
+.rd-logout-button {
+    background-color: var(--rd-red);
+    color: var(--rd-white);
+    border: none;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.rd-logout-button:hover {
+    background-color: var(--rd-dark-red);
+}
+
+.rd-dashboard-main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.rd-hero {
+    background: linear-gradient(135deg, var(--rd-charcoal), var(--rd-gray));
+    border: 1px solid rgba(210, 20, 58, 0.3);
+    border-radius: 12px;
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.rd-eyebrow {
+    color: var(--rd-red);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+}
+
+.rd-hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.rd-hero h1 span {
+    color: var(--rd-red);
+}
+
+.rd-hero-description {
+    color: var(--rd-text-muted);
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+}
+
+.rd-hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.rd-primary-button, .rd-secondary-button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rd-primary-button {
+    background-color: var(--rd-red);
+    color: var(--rd-white);
+}
+
+.rd-secondary-button {
+    background-color: transparent;
+    color: var(--rd-white);
+    border: 1px solid var(--rd-text-muted);
+}
+
+.rd-hero-mark {
+    text-align: right;
+}
+
+.rd-hero-mark span {
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.05);
+    display: block;
+    line-height: 1;
+}
+
+.rd-section {
+    margin-bottom: 3rem;
+}
+
+.rd-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.rd-section-tag {
+    font-size: 0.75rem;
+    background: var(--rd-gray);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    color: var(--rd-text-muted);
+}
+
+.rd-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.rd-feature-card {
+    background-color: var(--rd-charcoal);
+    border: 1px solid var(--rd-gray);
+    border-radius: 8px;
+    padding: 2rem;
+    text-decoration: none;
+    color: var(--rd-white);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.rd-feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--rd-red);
+}
+
+.rd-card-number {
+    font-size: 0.8rem;
+    color: var(--rd-red);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.rd-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.rd-feature-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.rd-feature-card p {
+    color: var(--rd-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.rd-card-link {
+    font-size: 0.85rem;
+    color: var(--rd-red);
+    font-weight: 600;
+}
+
+.rd-admin-panel {
+    background: linear-gradient(rgba(210, 20, 58, 0.1), rgba(15, 16, 21, 0.9));
+    border: 1px solid var(--rd-red);
+    border-radius: 8px;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.rd-admin-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.rd-admin-actions a {
+    background-color: var(--rd-black);
+    color: var(--rd-white);
+    border: 1px solid var(--rd-red);
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.rd-admin-actions a:hover {
+    background-color: var(--rd-red);
+}
+
+.rd-motto {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--rd-text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.rd-motto-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--rd-gray);
+}
+
+.rd-footer {
+    background-color: var(--rd-charcoal);
+    border-top: 1px solid var(--rd-gray);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--rd-text-muted);
+}

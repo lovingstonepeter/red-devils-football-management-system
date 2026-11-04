@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credential Administration | Red Devils FC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="rd-dashboard-page" sec:authorize="hasRole('ADMIN')">
+
+<header class="rd-header">
+    <a class="rd-brand" th:href="@{/dashboard}">
+        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
+        <span class="rd-brand-text">
+            <strong>RED DEVILS <span>FC</span></strong>
+            <small>CREDENTIAL ADMINISTRATION</small>
+        </span>
+    </a>
+    <nav class="rd-nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/users/manage}" class="rd-nav-active">Manage Credentials</a>
+    </nav>
+    <div class="rd-account">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="rd-logout-button">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="rd-dashboard-main">
+    <section class="rd-section">
+        <div class="rd-section-heading">
+            <div>
+                <p class="rd-eyebrow">SECURITY CONTROL</p>
+                <h2>User Credentials & Password Management</h2>
+            </div>
+            <span class="rd-section-tag">ADMIN ONLY</span>
+        </div>
+
+        <!-- Feedback Alerts -->
+        <div th:if="${successMessage}" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10B981; padding: 0.75rem; border-radius: 4px; margin-bottom: 1.5rem; text-align: center;" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" style="background: rgba(210, 20, 58, 0.2); border: 1px solid var(--rd-red); padding: 0.75rem; border-radius: 4px; margin-bottom: 1.5rem; text-align: center;" th:text="${errorMessage}"></div>
+        <div th:if="${param.resetSuccess}" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10B981; padding: 0.75rem; border-radius: 4px; margin-bottom: 1.5rem; text-align: center;">
+            Password reset successfully! Target user will be required to change password on next login.
+        </div>
+
+        <!-- UNIVERSAL PASSWORD RESET FORM -->
+        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+            <h3>Reset Account Password (Any Staff or User)</h3>
+            <p style="color: var(--rd-text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Enter any registered system username (Admin, Coach, Doctor, Treasurer, Secretary, Manager, or User) to assign a temporary password.</p>
+            <form th:action="@{/users/reset-password}" method="post" style="display: grid; gap: 1rem;">
+                <div>
+                    <label>Target Username:</label>
+                    <input type="text" name="username" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                </div>
+                <div>
+                    <label>New Temporary Password (min 8 characters):</label>
+                    <input type="password" name="newPassword" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                </div>
+                <button type="submit" class="rd-primary-button">Reset & Force Password Update</button>
+            </form>
+        </div>
+
+        <!-- SYSTEM USERS LIST -->
+        <div class="rd-feature-card">
+            <h3>Registered Core System Accounts</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left; font-size: 0.9rem;">
+                <thead>
+                <tr style="border-bottom: 1px solid var(--rd-red);">
+                    <th style="padding: 0.75rem;">Username</th>
+                    <th style="padding: 0.75rem;">Role</th>
+                    <th style="padding: 0.75rem;">Status</th>
+                    <th style="padding: 0.75rem;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${users}" style="border-bottom: 1px solid var(--rd-gray);">
+                    <td style="padding: 0.75rem;" th:text="${u.username}">username</td>
+                    <td style="padding: 0.75rem;" th:text="${u.role}">ROLE</td>
+                    <td style="padding: 0.75rem;" th:text="${u.active ? 'Active' : 'Inactive'}">Active</td>
+                    <td style="padding: 0.75rem;">
+                        <a th:if="${u.active}" th:href="@{'/users/delete/' + ${u.id}}" style="color: var(--rd-red); font-weight: bold; text-decoration: none;">Deactivate</a>
+                        <span th:unless="${u.active}" style="color: var(--rd-text-muted);">Deactivated</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="rd-footer">
+    <span>RED DEVILS FC</span>
+    <span>&copy; 2026</span>
+</footer>
+</body>
+</html>

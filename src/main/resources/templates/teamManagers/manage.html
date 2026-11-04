@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Team Managers | Red Devils FC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="rd-dashboard-page" sec:authorize="hasRole('ADMIN')">
+
+<header class="rd-header">
+    <a class="rd-brand" th:href="@{/dashboard}">
+        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
+        <span class="rd-brand-text">
+            <strong>RED DEVILS <span>FC</span></strong>
+            <small>MANAGEMENT OPERATIONS</small>
+        </span>
+    </a>
+    <nav class="rd-nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/teamManagers}">View Managers</a>
+        <a th:href="@{/teamManagers/manage}" class="rd-nav-active">Manage Managers</a>
+    </nav>
+    <div class="rd-account">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="rd-logout-button">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="rd-dashboard-main">
+    <section class="rd-section">
+        <div class="rd-section-heading">
+            <div>
+                <p class="rd-eyebrow">ADMINISTRATION</p>
+                <h2>Team Manager Management</h2>
+            </div>
+            <span class="rd-section-tag">RESTRICTED ACCESS</span>
+        </div>
+
+        <!-- ADD TEAM MANAGER FORM -->
+        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+            <h3>Add New Team Manager</h3>
+            <form th:action="@{/teamManagers/add}" th:object="${teamManagerCreateRequest}" method="post" enctype="multipart/form-data" style="display: grid; gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <label>Username:</label>
+                    <input type="text" th:field="*{username}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Password (Leave blank for default <code>RedDevils2026!</code>):</label>
+                    <input type="password" th:field="*{password}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Full Name:</label>
+                    <input type="text" th:field="*{fullName}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Email:</label>
+                    <input type="email" th:field="*{email}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Phone Number:</label>
+                    <input type="text" th:field="*{phoneNumber}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                </div>
+                <div>
+                    <label>Manager Photo (Max 10MB):</label>
+                    <input type="file" th:field="*{image}" accept="image/*" style="width: 100%; padding: 0.5rem; color: white;">
+                </div>
+                <button type="submit" class="rd-primary-button">Save Team Manager</button>
+            </form>
+        </div>
+
+        <!-- TEAM MANAGERS LIST TABLE -->
+        <div class="rd-feature-card">
+            <h3>Registered Team Managers</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
+                <thead>
+                <tr style="border-bottom: 1px solid var(--rd-red);">
+                    <th style="padding: 0.75rem;">Photo</th>
+                    <th style="padding: 0.75rem;">Full Name</th>
+                    <th style="padding: 0.75rem;">Username</th>
+                    <th style="padding: 0.75rem;">Email</th>
+                    <th style="padding: 0.75rem;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="tm : ${teamManagers}" style="border-bottom: 1px solid var(--rd-gray);">
+                    <td style="padding: 0.75rem;">
+                        <img th:if="${tm.imageName != null}" th:src="@{'/uploads/' + ${tm.imageName}}" alt="Photo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <span th:if="${tm.imageName == null}">No Photo</span>
+                    </td>
+                    <td style="padding: 0.75rem;" th:text="${tm.fullName}">Name</td>
+                    <td style="padding: 0.75rem;" th:text="${tm.username}">Username</td>
+                    <td style="padding: 0.75rem;" th:text="${tm.email != null ? tm.email : 'N/A'}">Email</td>
+                    <td style="padding: 0.75rem;">
+                        <a th:href="@{'/teamManagers/delete/' + ${tm.id}}" style="color: var(--rd-red); text-decoration: none; font-weight: bold;">Delete</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="rd-footer">
+    <span>RED DEVILS FC</span>
+    <span>&copy; 2026</span>
+</footer>
+</body>
+</html>

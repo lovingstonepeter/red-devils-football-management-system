@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasurers | Red Devils FC</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="rd-dashboard-page" sec:authorize="isAuthenticated()">
+<header class="rd-header">
+    <a class="rd-brand" th:href="@{/dashboard}"><img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo"><span class="rd-brand-text"><strong>RED DEVILS <span>FC</span></strong><small>TREASURY DEPARTMENT</small></span></a>
+    <nav class="rd-nav">
+        <a th:href="@{/dashboard}">Dashboard</a><a th:href="@{/treasurers}" class="rd-nav-active">Treasurers</a><a th:href="@{/contributions}" sec:authorize="hasAnyRole('ADMIN', 'TREASURER', 'SECRETARY')">Contributions</a>
+        <a th:href="@{/treasurers/manage}" sec:authorize="hasRole('ADMIN')">Manage Treasurers</a>
+    </nav>
+    <div class="rd-account"><form th:action="@{/logout}" method="post"><button type="submit" class="rd-logout-button">Logout</button></form></div>
+</header>
+<main class="rd-dashboard-main">
+    <section class="rd-section">
+        <div class="rd-section-heading"><div><p class="rd-eyebrow">FINANCE DEPARTMENT</p><h2>Treasury Personnel</h2></div><span class="rd-section-tag">FUNDS & AUDIT</span></div>
+        <div class="rd-card-grid">
+            <div th:each="t : ${treasurers}" class="rd-feature-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <img th:if="${t.imageName != null}" th:src="@{'/uploads/' + ${t.imageName}}" alt="Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rd-red);">
+                    <div th:if="${t.imageName == null}" style="width: 60px; height: 60px; border-radius: 50%; background: var(--rd-gray); display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">No Photo</div>
+                    <div>
+                        <h3 th:text="${t.fullName}" style="margin-bottom: 0.25rem;">Name</h3>
+                        <p style="color: #10B981; font-weight: bold; font-size: 0.85rem;" th:text="${t.financialCertNumber}">Cert #</p>
+                    </div>
+                </div>
+                <p><strong>Email:</strong> <span th:text="${t.email}">email</span></p>
+                <p><strong>Phone:</strong> <span th:text="${t.phoneNumber}">phone</span></p>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="rd-footer"><span>RED DEVILS FC</span><span>&copy; 2026</span></footer>
+</body>
+</html>

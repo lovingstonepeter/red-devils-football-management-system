@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Players Squad | Red Devils FC</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="rd-dashboard-page" sec:authorize="isAuthenticated()">
+
+<header class="rd-header">
+  <a class="rd-brand" th:href="@{/dashboard}">
+    <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
+    <span class="rd-brand-text">
+            <strong>RED DEVILS <span>FC</span></strong>
+            <small>SQUAD DIRECTORY</small>
+        </span>
+  </a>
+  <nav class="rd-nav">
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/players}" class="rd-nav-active">Players</a>
+    <a th:href="@{/teamDoctors}">Team Doctors</a>
+    <a th:href="@{/coaches}">Coaches</a>
+    <a th:href="@{/players/manage}" sec:authorize="hasRole('ADMIN')">Manage Players</a>
+  </nav>
+  <div class="rd-account">
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" class="rd-logout-button">Logout</button>
+    </form>
+  </div>
+</header>
+
+<main class="rd-dashboard-main">
+  <section class="rd-section">
+    <div class="rd-section-heading">
+      <div>
+        <p class="rd-eyebrow">FIRST TEAM</p>
+        <h2>Registered Players</h2>
+      </div>
+      <span class="rd-section-tag">SQUAD LIST</span>
+    </div>
+
+    <div class="rd-card-grid">
+      <div th:each="player : ${players}" class="rd-feature-card">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+          <img th:if="${player.imageName != null}" th:src="@{'/uploads/' + ${player.imageName}}" alt="Player Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rd-red);">
+          <div th:if="${player.imageName == null}" style="width: 60px; height: 60px; border-radius: 50%; background: var(--rd-gray); display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">No Photo</div>
+          <div>
+            <h3 th:text="${player.fullName}" style="margin-bottom: 0.25rem;">Player Name</h3>
+            <p style="color: var(--rd-red); font-weight: bold; font-size: 0.85rem;" th:text="'Jersey #' + ${player.jerseynumber}">Jersey #10</p>
+          </div>
+        </div>
+        <p><strong>Position:</strong> <span th:text="${player.position}">Midfielder</span></p>
+        <p><strong>Availability:</strong> <span th:text="${player.availabilityStatus}">AVAILABLE</span></p>
+        <p><strong>Fitness:</strong> <span th:text="${player.fitnessStatus}">FIT</span></p>
+      </div>
+    </div>
+  </section>
+  <div class="rd-card-grid">
+  <!--PLAYERS GUIDANCE-->
+  <a th:href="@{/playersguidance/index}" class="rd-feature-card">
+    <span class="rd-card-number">06</span>
+    <span class="rd-card-icon" aria-hidden="true">💰</span>
+    <h3>Players Guidance roles</h3>
+    <p>Learn what to do in the pitch;how to train and so on</p>
+    <span class="rd-card-link">Player advice Room</span>
+  </a>
+  </div>
+</main>
+
+<footer class="rd-footer">
+  <span>RED DEVILS FC</span>
+  <span>&copy; 2026</span>
+</footer>
+</body>
+</html>
