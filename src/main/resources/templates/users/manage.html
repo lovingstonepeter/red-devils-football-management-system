@@ -45,6 +45,25 @@
         <div th:if="${param.resetSuccess}">
             Password reset successfully! Target user will be required to change password on next login.
         </div>
+        <div th:if="${param.itHandlerCreated}">
+            IT Handler account created. The user must change the initial password at first sign-in.
+        </div>
+
+        <div class="rd-feature-card">
+            <h3>Create IT Handler Account</h3>
+            <p>IT Handlers receive their own restricted role, not administrator permissions. Their initial password must be changed at first sign-in.</p>
+            <form th:action="@{/users/it-handler}" method="post">
+                <div>
+                    <label>Username:</label>
+                    <input type="text" name="username" minlength="3" maxlength="50" required>
+                </div>
+                <div>
+                    <label>Initial password (minimum 8 characters):</label>
+                    <input type="password" name="password" minlength="8" required>
+                </div>
+                <button type="submit" class="rd-primary-button">Create IT Handler</button>
+            </form>
+        </div>
 
         <!-- UNIVERSAL PASSWORD RESET FORM -->
         <div class="rd-feature-card">

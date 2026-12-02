@@ -1,11 +1,13 @@
 package com.example.thymeleaftutorial4.service;
 
 import com.example.thymeleaftutorial4.entity.*;
+import com.example.thymeleaftutorial4.enums.Role;
 import com.example.thymeleaftutorial4.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 @Service
 @RequiredArgsConstructor
@@ -23,6 +25,34 @@ public class UserService {
 
     public void deleteUserById(Long id) {
         userRepository.deleteById(id);
+    }
+
+    public void createItHandler(String username, String password) {
+        if (!StringUtils.hasText(username) || !StringUtils.hasText(password)) {
+            throw new IllegalArgumentException("Username and password are required.");
+        }
+        String normalizedUsername = username.trim();
+        if (normalizedUsername.length() < 3 || normalizedUsername.length() > 50) {
+            throw new IllegalArgumentException("Username must contain between 3 and 50 characters.");
+        }
+        validatePassword(password);
+        if (userRepository.findByUsername(normalizedUsername).isPresent()
+                || playerRepository.findByUsername(normalizedUsername).isPresent()
+                || coachRepository.findByUsername(normalizedUsername).isPresent()
+                || teamDoctorRepository.findByUsername(normalizedUsername).isPresent()
+                || treasurerRepository.findByUsername(normalizedUsername).isPresent()
+                || secretaryRepository.findByUsername(normalizedUsername).isPresent()
+                || teamManagerRepository.findByUsername(normalizedUsername).isPresent()) {
+            throw new IllegalArgumentException("This username is already used by another account.");
+        }
+
+        UserEntity itHandler = new UserEntity();
+        itHandler.setUsername(normalizedUsername);
+        itHandler.setPassword(passwordEncoder.encode(password));
+        itHandler.setRole(Role.IT_HANDLER);
+        itHandler.setActive(true);
+        itHandler.setMustChangePassword(true);
+        userRepository.save(itHandler);
     }
 
     @Transactional(readOnly = true)

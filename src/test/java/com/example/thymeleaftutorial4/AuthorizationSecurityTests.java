@@ -181,9 +181,20 @@ class AuthorizationSecurityTests {
                 .andExpect(status().isForbidden());
         mockMvc.perform(post("/teamManagers/delete/1").with(csrf()))
                 .andExpect(status().isForbidden());
+        mockMvc.perform(post("/secretaries/1/assistant").with(csrf()))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/teamManagers/1/assistant").with(csrf()))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/teamDoctors/1/assistant").with(csrf()))
+                .andExpect(status().isForbidden());
         mockMvc.perform(post("/players/add").with(csrf()))
                 .andExpect(status().isForbidden());
         mockMvc.perform(get("/users/manage"))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/users/it-handler")
+                        .with(csrf())
+                        .param("username", "it-handler")
+                        .param("password", "initial-password"))
                 .andExpect(status().isForbidden());
         verifyNoInteractions(secretaryService, treasurerService,
                 teamManagerService, playerService, userRepository);
@@ -288,16 +299,36 @@ class AuthorizationSecurityTests {
                 .andExpect(status().is3xxRedirection());
         mockMvc.perform(post("/teamManagers/delete/1").with(csrf()))
                 .andExpect(status().is3xxRedirection());
+        mockMvc.perform(post("/secretaries/1/assistant")
+                        .with(csrf())
+                        .param("username", "assistantSecretary")
+                        .param("fullName", "Assistant Secretary")
+                        .param("password", "initial-password"))
+                .andExpect(status().is3xxRedirection());
+        mockMvc.perform(post("/teamManagers/1/assistant")
+                        .with(csrf())
+                        .param("username", "assistantManager")
+                        .param("fullName", "Assistant Manager")
+                        .param("password", "initial-password"))
+                .andExpect(status().is3xxRedirection());
         mockMvc.perform(post("/contributions/campaign/delete/1").with(csrf()))
                 .andExpect(status().is3xxRedirection());
         mockMvc.perform(post("/chat/admin/purge/1").with(csrf()))
                 .andExpect(status().is3xxRedirection());
+        mockMvc.perform(post("/users/it-handler")
+                        .with(csrf())
+                        .param("username", "it-handler")
+                        .param("password", "initial-password"))
+                .andExpect(status().is3xxRedirection());
 
         verify(playerService).addPlayer(any());
         verify(userService).deleteUserById(1L);
+        verify(userService).createItHandler("it-handler", "initial-password");
         verify(secretaryService).deleteSecretaryById(1L);
         verify(treasurerService).deleteTreasurerById(1L);
         verify(teamManagerService).deleteTeamManagerById(1L);
+        verify(secretaryService).addAssistant(org.mockito.ArgumentMatchers.eq(1L), any());
+        verify(teamManagerService).addAssistant(org.mockito.ArgumentMatchers.eq(1L), any());
         verify(contributionService).deleteCampaign(1L);
         verify(chatService).permanentDeleteMessage(1L);
     }

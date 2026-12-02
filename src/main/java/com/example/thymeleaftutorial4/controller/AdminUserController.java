@@ -58,4 +58,13 @@ public class AdminUserController {
         return "redirect:/users/manage?resetSuccess";
     }
 
+    @PostMapping("/it-handler")
+    public String createItHandler(
+            @RequestParam String username,
+            @RequestParam String password
+    ) {
+        userService.createItHandler(username, password);
+        return "redirect:/users/manage?itHandlerCreated";
+    }
+
 }
