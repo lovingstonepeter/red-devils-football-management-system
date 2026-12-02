@@ -37,30 +37,30 @@
                 <p class="rd-eyebrow">CAMPAIGN AUDIT</p>
                 <h2 th:text="${campaign.title}">Campaign Title</h2>
             </div>
-            <a th:href="@{/contributions}" class="rd-secondary-button" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Back to Campaigns</a>
+            <a th:href="@{/contributions}" class="rd-secondary-button">Back to Campaigns</a>
         </div>
 
-        <p style="color: var(--rd-text-muted); margin-bottom: 1.5rem;" th:text="${campaign.description}">Campaign description here...</p>
+        <p th:text="${campaign.description}">Campaign description here...</p>
 
         <!-- Add Contributor Form -->
-        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+        <div class="rd-feature-card">
             <h3>Log Contributor Record</h3>
-            <form th:action="@{'/contributions/' + ${campaign.id} + '/contributor/add'}" method="post" style="display: grid; gap: 1rem; margin-top: 1rem;">
+            <form th:action="@{'/contributions/' + ${campaign.id} + '/contributor/add'}" method="post">
                 <div>
                     <label>Contributor Name:</label>
-                    <input type="text" name="contributorName" required placeholder="Player or Staff Name" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                    <input type="text" name="contributorName" required placeholder="Player or Staff Name">
                 </div>
                 <div>
                     <label>Amount (KES):</label>
-                    <input type="number" step="0.01" name="amount" required placeholder="0.00" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                    <input type="number" step="0.01" name="amount" required placeholder="0.00">
                 </div>
                 <div>
                     <label>Phone Number (Optional):</label>
-                    <input type="text" name="phoneNumber" placeholder="0712345678" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                    <input type="text" name="phoneNumber" placeholder="0712345678">
                 </div>
                 <div>
                     <label>Payment Method:</label>
-                    <select name="paymentMethod" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                    <select name="paymentMethod">
                         <option value="Cash">Cash</option>
                         <option value="M-Pesa">M-Pesa</option>
                         <option value="Bank Transfer">Bank Transfer</option>
@@ -73,26 +73,26 @@
         <!-- Contributors Table -->
         <div class="rd-feature-card">
             <h3>Contributors for this Campaign</h3>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left; font-size: 0.9rem;">
+            <table>
                 <thead>
-                <tr style="border-bottom: 1px solid var(--rd-red);">
-                    <th style="padding: 0.75rem;">Date</th>
-                    <th style="padding: 0.75rem;">Contributor</th>
-                    <th style="padding: 0.75rem;">Amount (KES)</th>
-                    <th style="padding: 0.75rem;">Phone</th>
-                    <th style="padding: 0.75rem;">Method</th>
+                <tr>
+                    <th>Date</th>
+                    <th>Contributor</th>
+                    <th>Amount (KES)</th>
+                    <th>Phone</th>
+                    <th>Method</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="r : ${campaign.contributors}" style="border-bottom: 1px solid var(--rd-gray);">
-                    <td style="padding: 0.75rem;" th:text="${#temporals.format(r.contributedAt, 'yyyy-MM-dd HH:mm')}">2026-10-22</td>
-                    <td style="padding: 0.75rem; font-weight: bold;" th:text="${r.contributorName}">Name</td>
-                    <td style="padding: 0.75rem; color: #10B981; font-weight: bold;" th:text="${r.amount}">0.00</td>
-                    <td style="padding: 0.75rem;" th:text="${r.phoneNumber}">0700000000</td>
-                    <td style="padding: 0.75rem;" th:text="${r.paymentMethod}">M-Pesa</td>
+                <tr th:each="r : ${campaign.contributors}">
+                    <td th:text="${#temporals.format(r.contributedAt, 'yyyy-MM-dd HH:mm')}">2026-10-22</td>
+                    <td th:text="${r.contributorName}">Name</td>
+                    <td th:text="${r.amount}">0.00</td>
+                    <td th:text="${r.phoneNumber}">0700000000</td>
+                    <td th:text="${r.paymentMethod}">M-Pesa</td>
                 </tr>
                 <tr th:if="${campaign.contributors == null || campaign.contributors.empty}">
-                    <td colspan="5" style="padding: 1rem; text-align: center; color: var(--rd-text-muted);">No contributions recorded for this campaign yet.</td>
+                    <td colspan="5">No contributions recorded for this campaign yet.</td>
                 </tr>
                 </tbody>
             </table>

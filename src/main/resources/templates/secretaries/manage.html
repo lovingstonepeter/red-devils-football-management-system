@@ -43,36 +43,36 @@
         </div>
 
         <!-- ADD SECRETARY FORM -->
-        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+        <div class="rd-feature-card">
             <h3>Add New Secretary</h3>
-            <form th:action="@{/secretaries/add}" th:object="${secretaryCreateRequest}" method="post" enctype="multipart/form-data" style="display: grid; gap: 1rem; margin-top: 1rem;">
+            <form th:action="@{/secretaries/add}" th:object="${secretaryCreateRequest}" method="post" enctype="multipart/form-data">
                 <div>
                     <label>Username:</label>
-                    <input type="text" th:field="*{username}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{username}" required>
                 </div>
                 <div>
-                    <label>Password (Leave blank for default <code>RedDevils2026!</code>):</label>
-                    <input type="password" th:field="*{password}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <label>Initial password (minimum 8 characters; user must change it after signing in):</label>
+                    <input type="password" th:field="*{password}" minlength="8" required>
                 </div>
                 <div>
                     <label>Full Name:</label>
-                    <input type="text" th:field="*{fullName}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{fullName}" required>
                 </div>
                 <div>
                     <label>Email:</label>
-                    <input type="email" th:field="*{email}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="email" th:field="*{email}">
                 </div>
                 <div>
                     <label>Phone Number:</label>
-                    <input type="text" th:field="*{phoneNumber}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{phoneNumber}">
                 </div>
                 <div>
                     <label>Office Extension / Room:</label>
-                    <input type="text" th:field="*{officeExt}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{officeExt}">
                 </div>
                 <div>
                     <label>Secretary Photo (Max 10MB):</label>
-                    <input type="file" th:field="*{image}" accept="image/*" style="width: 100%; padding: 0.5rem; color: white;">
+                    <input type="file" th:field="*{image}" accept="image/*">
                 </div>
                 <button type="submit" class="rd-primary-button">Save Secretary</button>
             </form>
@@ -81,27 +81,42 @@
         <!-- SECRETARIES LIST TABLE -->
         <div class="rd-feature-card">
             <h3>Registered Secretaries</h3>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
+            <table>
                 <thead>
-                <tr style="border-bottom: 1px solid var(--rd-red);">
-                    <th style="padding: 0.75rem;">Photo</th>
-                    <th style="padding: 0.75rem;">Full Name</th>
-                    <th style="padding: 0.75rem;">Username</th>
-                    <th style="padding: 0.75rem;">Office Ext</th>
-                    <th style="padding: 0.75rem;">Actions</th>
+                <tr>
+                    <th>Photo</th>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Office Ext</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="s : ${secretaries}" style="border-bottom: 1px solid var(--rd-gray);">
-                    <td style="padding: 0.75rem;">
-                        <img th:if="${s.imageName != null}" th:src="@{'/uploads/' + ${s.imageName}}" alt="Photo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                <tr th:each="s : ${secretaries}">
+                    <td>
+                        <img th:if="${s.imageName != null}" th:src="@{'/uploads/' + ${s.imageName}}" alt="Photo">
                         <span th:if="${s.imageName == null}">No Photo</span>
                     </td>
-                    <td style="padding: 0.75rem;" th:text="${s.fullName}">Name</td>
-                    <td style="padding: 0.75rem;" th:text="${s.username}">Username</td>
-                    <td style="padding: 0.75rem;" th:text="${s.officeExt != null ? s.officeExt : 'N/A'}">Ext</td>
-                    <td style="padding: 0.75rem;">
-                        <a th:href="@{'/secretaries/delete/' + ${s.id}}" style="color: var(--rd-red); text-decoration: none; font-weight: bold;">Delete</a>
+                    <td th:text="${s.fullName}">Name</td>
+                    <td th:text="${s.username}">Username</td>
+                    <td th:text="${s.officeExt != null ? s.officeExt : 'N/A'}">Ext</td>
+                    <td>
+                        <div th:if="${s.assistantId != null}">
+                            <span th:text="${s.assistantFullName + ' (' + s.assistantUsername + ')'}">Assistant name</span>
+                            <form th:action="@{'/secretaries/' + ${s.id} + '/assistant/delete'}" method="post">
+                                <button type="submit" class="rd-danger-button">Remove assistant</button>
+                            </form>
+                        </div>
+                        <form th:if="${s.assistantId == null}" th:action="@{'/secretaries/' + ${s.id} + '/assistant'}" method="post" class="rd-inline-form">
+                            <input type="text" name="username" placeholder="Assistant username" required>
+                            <input type="text" name="fullName" placeholder="Assistant full name" required>
+                            <input type="password" name="password" placeholder="Initial password (8+ chars)" minlength="8" required>
+                            <button type="submit" class="rd-secondary-button">Add assistant</button>
+                        </form>
+                        <form th:if="${s.assistantId == null}" th:action="@{'/secretaries/delete/' + ${s.id}}" method="post">
+                            <button type="submit">Delete</button>
+                        </form>
+                        <span th:if="${s.assistantId != null}">Remove assistant before deleting secretary</span>
                     </td>
                 </tr>
                 </tbody>

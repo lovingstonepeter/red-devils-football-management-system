@@ -102,7 +102,7 @@ public class PlayerService {
                 java.util.UUID.randomUUID().toString()
         ));
 
-        player.setRole(Role.USER);
+        player.setRole(Role.PLAYER);
         player.setMustChangePassword(true);
 
         // Store image only when one was submitted

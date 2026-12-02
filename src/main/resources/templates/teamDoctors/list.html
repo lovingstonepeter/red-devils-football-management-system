@@ -44,12 +44,12 @@
 
         <div class="rd-card-grid">
             <div th:each="doctor : ${teamDoctors}" class="rd-feature-card">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <img th:if="${doctor.imageName != null}" th:src="@{'/uploads/' + ${doctor.imageName}}" alt="Doctor Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rd-red);">
-                    <div th:if="${doctor.imageName == null}" style="width: 60px; height: 60px; border-radius: 50%; background: var(--rd-gray); display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">No Photo</div>
+                <div>
+                    <img th:if="${doctor.imageName != null}" th:src="@{'/uploads/' + ${doctor.imageName}}" alt="Doctor Photo">
+                    <div th:if="${doctor.imageName == null}">No Photo</div>
                     <div>
-                        <h3 th:text="${doctor.fullName}" style="margin-bottom: 0.25rem;">Doctor Name</h3>
-                        <p style="color: var(--rd-red); font-weight: bold; font-size: 0.85rem;" th:text="${doctor.professionalRegistrationNumber}">Reg #</p>
+                        <h3 th:text="${doctor.fullName}">Doctor Name</h3>
+                        <p th:text="${doctor.professionalRegistrationNumber}">Reg #</p>
                     </div>
                 </div>
                 <p><strong>Email:</strong> <span th:text="${doctor.email != null ? doctor.email : 'N/A'}">email</span></p>

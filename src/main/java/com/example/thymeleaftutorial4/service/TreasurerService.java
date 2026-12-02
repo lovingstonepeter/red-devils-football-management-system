@@ -19,6 +19,9 @@ public class TreasurerService {
     private final UserRepository userRepository;
     private final CoachRepository coachRepository;
     private final TeamDoctorRepository teamDoctorRepository;
+    private final PlayerRepository playerRepository;
+    private final SecretaryRepository secretaryRepository;
+    private final TeamManagerRepository teamManagerRepository;
     private final PasswordEncoder passwordEncoder;
     private final ImageStorageService imageStorageService;
 
@@ -36,6 +39,17 @@ public class TreasurerService {
     }
 
     public Response addTreasurer(CreateRequest request) {
+        if (treasurerRepository.count() > 0) {
+            throw new IllegalStateException("Only one Treasurer may be registered.");
+        }
+        if (request == null || !StringUtils.hasText(request.getUsername())
+                || !StringUtils.hasText(request.getFullName())
+                || !StringUtils.hasText(request.getPassword())) {
+            throw new IllegalArgumentException("Username, full name, and password are required.");
+        }
+        if (request.getPassword().length() < 8) {
+            throw new IllegalArgumentException("Password must contain at least 8 characters.");
+        }
         validateUsernameAvailable(request.getUsername());
 
         Treasurer treasurer = new Treasurer();
@@ -45,7 +59,8 @@ public class TreasurerService {
         treasurer.setPhoneNumber(request.getPhoneNumber());
         treasurer.setFinancialCertNumber(request.getFinancialCertNumber());
         treasurer.setEmploymentStatus(request.getEmploymentStatus() != null ? request.getEmploymentStatus() : EmploymentStatus.ACTIVE);
-        treasurer.setPassword(passwordEncoder.encode(StringUtils.hasText(request.getPassword()) ? request.getPassword() : "RedDevils2026!"));
+        treasurer.setPassword(passwordEncoder.encode(request.getPassword()));
+        treasurer.setMustChangePassword(true);
 
         String imageName = imageStorageService.store(request.getImage(), "treasurers");
         treasurer.setImageName(imageName);
@@ -65,6 +80,9 @@ public class TreasurerService {
         if (userRepository.findByUsername(norm).isPresent() ||
                 coachRepository.findByUsername(norm).isPresent() ||
                 teamDoctorRepository.findByUsername(norm).isPresent() ||
+                playerRepository.findByUsername(norm).isPresent() ||
+                secretaryRepository.findByUsername(norm).isPresent() ||
+                teamManagerRepository.findByUsername(norm).isPresent() ||
                 treasurerRepository.findByUsername(norm).isPresent()) {
             throw new IllegalArgumentException("Username is already taken by another account.");
         }

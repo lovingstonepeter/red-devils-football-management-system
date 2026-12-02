@@ -43,36 +43,36 @@
     </div>
 
     <!-- ADD TREASURER FORM -->
-    <div class="rd-feature-card" style="margin-bottom: 2rem;">
+    <div class="rd-feature-card">
       <h3>Add New Treasurer</h3>
-      <form th:action="@{/treasurers/add}" th:object="${treasurerCreateRequest}" method="post" enctype="multipart/form-data" style="display: grid; gap: 1rem; margin-top: 1rem;">
+      <form th:action="@{/treasurers/add}" th:object="${treasurerCreateRequest}" method="post" enctype="multipart/form-data">
         <div>
           <label>Username:</label>
-          <input type="text" th:field="*{username}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+          <input type="text" th:field="*{username}" required>
         </div>
         <div>
-          <label>Password (Leave blank for default <code>RedDevils2026!</code>):</label>
-          <input type="password" th:field="*{password}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+          <label>Initial password (minimum 8 characters; user must change it after signing in):</label>
+          <input type="password" th:field="*{password}" minlength="8" required>
         </div>
         <div>
           <label>Full Name:</label>
-          <input type="text" th:field="*{fullName}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+          <input type="text" th:field="*{fullName}" required>
         </div>
         <div>
           <label>Email:</label>
-          <input type="email" th:field="*{email}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+          <input type="email" th:field="*{email}">
         </div>
         <div>
           <label>Phone Number:</label>
-          <input type="text" th:field="*{phoneNumber}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+          <input type="text" th:field="*{phoneNumber}">
         </div>
         <div>
           <label>Financial Cert / CPA Number:</label>
-          <input type="text" th:field="*{financialCertNumber}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+          <input type="text" th:field="*{financialCertNumber}">
         </div>
         <div>
           <label>Treasurer Photo (Max 10MB):</label>
-          <input type="file" th:field="*{image}" accept="image/*" style="width: 100%; padding: 0.5rem; color: white;">
+          <input type="file" th:field="*{image}" accept="image/*">
         </div>
         <button type="submit" class="rd-primary-button">Save Treasurer</button>
       </form>
@@ -81,27 +81,29 @@
     <!-- TREASURERS LIST TABLE -->
     <div class="rd-feature-card">
       <h3>Registered Treasurers</h3>
-      <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
+      <table>
         <thead>
-        <tr style="border-bottom: 1px solid var(--rd-red);">
-          <th style="padding: 0.75rem;">Photo</th>
-          <th style="padding: 0.75rem;">Full Name</th>
-          <th style="padding: 0.75rem;">Username</th>
-          <th style="padding: 0.75rem;">Cert Number</th>
-          <th style="padding: 0.75rem;">Actions</th>
+        <tr>
+          <th>Photo</th>
+          <th>Full Name</th>
+          <th>Username</th>
+          <th>Cert Number</th>
+          <th>Actions</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="t : ${treasurers}" style="border-bottom: 1px solid var(--rd-gray);">
-          <td style="padding: 0.75rem;">
-            <img th:if="${t.imageName != null}" th:src="@{'/uploads/' + ${t.imageName}}" alt="Photo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+        <tr th:each="t : ${treasurers}">
+          <td>
+            <img th:if="${t.imageName != null}" th:src="@{'/uploads/' + ${t.imageName}}" alt="Photo">
             <span th:if="${t.imageName == null}">No Photo</span>
           </td>
-          <td style="padding: 0.75rem;" th:text="${t.fullName}">Name</td>
-          <td style="padding: 0.75rem;" th:text="${t.username}">Username</td>
-          <td style="padding: 0.75rem;" th:text="${t.financialCertNumber != null ? t.financialCertNumber : 'N/A'}">Cert #</td>
-          <td style="padding: 0.75rem;">
-            <a th:href="@{'/treasurers/delete/' + ${t.id}}" style="color: var(--rd-red); text-decoration: none; font-weight: bold;">Delete</a>
+          <td th:text="${t.fullName}">Name</td>
+          <td th:text="${t.username}">Username</td>
+          <td th:text="${t.financialCertNumber != null ? t.financialCertNumber : 'N/A'}">Cert #</td>
+          <td>
+            <form th:action="@{'/treasurers/delete/' + ${t.id}}" method="post">
+              <button type="submit">Delete</button>
+            </form>
           </td>
         </tr>
         </tbody>

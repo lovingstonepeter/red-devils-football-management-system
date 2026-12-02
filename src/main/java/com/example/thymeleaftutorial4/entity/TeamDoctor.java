@@ -34,6 +34,13 @@ public class TeamDoctor {
     @Enumerated(EnumType.STRING)
     private Role role = Role.TEAM_DOCTOR;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "primary_team_doctor_id", unique = true)
+    private TeamDoctor primaryTeamDoctor;
+
+    @OneToOne(mappedBy = "primaryTeamDoctor", fetch = FetchType.LAZY)
+    private TeamDoctor assistantTeamDoctor;
+
     @Enumerated(EnumType.STRING)
     private EmploymentStatus employmentStatus = EmploymentStatus.ACTIVE;
 

@@ -97,19 +97,28 @@ public class SecurityConfig {
                                 "/home",
                                 "/login",
                                 "/register",
-                                "/auth/**",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",
-                                "/uploads/**",
+                                "/uploads/players/**",
+                                "/uploads/coaches/**",
+                                "/uploads/teamdoctors/**",
+                                "/uploads/secretaries/**",
+                                "/uploads/treasurers/**",
+                                "/uploads/teammanagers/**",
                                 "/public/**",
                                 "/favicon.ico"
                         ).permitAll()
+
+                        .requestMatchers("/auth/change-password").authenticated()
+                        .requestMatchers("/uploads/**").authenticated()
 
                         // ADMIN-only management pages
                         .requestMatchers(
                                 "/users/manage",
                                 "/users/manage/**",
+                                "/users/delete/**",
+                                "/users/reset-password",
 
                                 "/players/manage",
                                 "/players/manage/**",
@@ -121,18 +130,32 @@ public class SecurityConfig {
 
                                 "/coaches/coachesManage",
                                 "/coaches/coachesManage/**",
+                                "/coaches/add",
+                                "/coaches/update/**",
+                                "/coaches/delete/**",
 
                                 "/teamDoctors/teamDoctorManage",
                                 "/teamDoctors/teamDoctorManage/**",
+                                "/teamDoctors/add",
+                                "/teamDoctors/update/**",
+                                "/teamDoctors/delete/**",
 
                                 "/treasurers/manage",
                                 "/treasurers/manage/**",
+                                "/treasurers/add",
+                                "/treasurers/delete/**",
 
                                 "/secretaries/manage",
                                 "/secretaries/manage/**",
+                                "/secretaries/add",
+                                "/secretaries/delete/**",
 
                                 "/teamManagers/manage",
-                                "/teamManagers/manage/**"
+                                "/teamManagers/manage/**",
+                                "/teamManagers/add",
+                                "/teamManagers/delete/**",
+
+                                "/chat/admin/**"
                         ).hasRole("ADMIN")
 
                         // Financial management permissions

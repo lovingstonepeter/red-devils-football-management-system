@@ -3,14 +3,21 @@ package com.example.thymeleaftutorial4.service;
 import com.example.thymeleaftutorial4.dto.CoachCreateRequest;
 import com.example.thymeleaftutorial4.dto.CoachResponse;
 import com.example.thymeleaftutorial4.dto.CoachUpdateRequest;
+import com.example.thymeleaftutorial4.dto.AssistantAccountRequest;
 import com.example.thymeleaftutorial4.entity.Coach;
 import com.example.thymeleaftutorial4.enums.EmploymentStatus;
+import com.example.thymeleaftutorial4.enums.Role;
 import com.example.thymeleaftutorial4.repository.CoachRepository;
+import com.example.thymeleaftutorial4.repository.PlayerRepository;
 import com.example.thymeleaftutorial4.repository.TeamDoctorRepository;
+import com.example.thymeleaftutorial4.repository.TreasurerRepository;
+import com.example.thymeleaftutorial4.repository.SecretaryRepository;
+import com.example.thymeleaftutorial4.repository.TeamManagerRepository;
 import com.example.thymeleaftutorial4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
@@ -18,10 +25,15 @@ import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class CoachService {
 
     private final CoachRepository coachRepository;
+    private final PlayerRepository playerRepository;
     private final TeamDoctorRepository teamDoctorRepository;
+    private final TreasurerRepository treasurerRepository;
+    private final SecretaryRepository secretaryRepository;
+    private final TeamManagerRepository teamManagerRepository;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final ImageStorageService imageStorageService;
@@ -40,13 +52,17 @@ public class CoachService {
                 coach.getSpecialization(),
                 coach.getImageName(),
                 coach.getCreatedAt(),
-                coach.getUpdatedAt()
+                coach.getUpdatedAt(),
+                coach.getAssistantCoach() != null ? coach.getAssistantCoach().getId() : null,
+                coach.getAssistantCoach() != null ? coach.getAssistantCoach().getUsername() : null,
+                coach.getAssistantCoach() != null ? coach.getAssistantCoach().getFullName() : null
         );
     }
 
     // READ: Fetch all coaches.
+    @Transactional(readOnly = true)
     public List<CoachResponse> getAllCoaches() {
-        return coachRepository.findAll()
+        return coachRepository.findByRole(Role.COACH)
                 .stream()
                 .map(this::toDto)
                 .toList();
@@ -55,6 +71,7 @@ public class CoachService {
     // READ: Fetch one coach.
     public CoachResponse getCoachById(Long id) {
         Coach coach = findCoach(id);
+        requirePrimaryCoach(coach);
         return toDto(coach);
     }
 
@@ -88,6 +105,7 @@ public class CoachService {
         coach.setPassword(
                 passwordEncoder.encode(request.getPassword())
         );
+        coach.setMustChangePassword(true);
 
         String imageName = imageStorageService.store(
                 request.getImage(),
@@ -110,6 +128,7 @@ public class CoachService {
         validateUpdateRequest(request);
 
         Coach coach = findCoach(id);
+        requirePrimaryCoach(coach);
 
         validateUsernameAvailable(request.getUsername(), id);
 
@@ -171,6 +190,13 @@ public class CoachService {
     public void deleteCoachById(Long id) {
 
         Coach coach = findCoach(id);
+        requirePrimaryCoach(coach);
+
+        if (coach.getAssistantCoach() != null) {
+            throw new IllegalStateException(
+                    "Remove the assistant coach before deleting the primary coach."
+            );
+        }
 
         String imageName = coach.getImageName();
 
@@ -179,6 +205,40 @@ public class CoachService {
         if (imageName != null) {
             imageStorageService.delete(imageName);
         }
+
+    }
+
+    public void addAssistant(Long primaryCoachId, AssistantAccountRequest request) {
+        Coach primaryCoach = findCoach(primaryCoachId);
+        requirePrimaryCoach(primaryCoach);
+        validateAssistantRequest(request);
+
+        if (primaryCoach.getAssistantCoach() != null) {
+            throw new IllegalStateException("This coach already has an assistant.");
+        }
+
+        validateUsernameAvailable(request.getUsername(), null);
+
+        Coach assistant = new Coach();
+        assistant.setUsername(request.getUsername().trim());
+        assistant.setFullName(request.getFullName().trim());
+        assistant.setPassword(passwordEncoder.encode(request.getPassword()));
+        assistant.setRole(Role.ASSISTANT_COACH);
+        assistant.setEmploymentStatus(EmploymentStatus.ACTIVE);
+        assistant.setMustChangePassword(true);
+        assistant.setPrimaryCoach(primaryCoach);
+        coachRepository.save(assistant);
+    }
+
+    public void deleteAssistant(Long primaryCoachId) {
+        Coach primaryCoach = findCoach(primaryCoachId);
+        requirePrimaryCoach(primaryCoach);
+
+        Coach assistant = coachRepository.findByPrimaryCoach_Id(primaryCoachId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "This coach does not have an assistant."
+                ));
+        coachRepository.delete(assistant);
     }
 
     // DELETE: Delete all coaches and their stored images.
@@ -204,6 +264,25 @@ public class CoachService {
                 );
     }
 
+    private void requirePrimaryCoach(Coach coach) {
+        if (coach.getRole() != Role.COACH) {
+            throw new IllegalArgumentException(
+                    "The selected account is not a primary coach."
+            );
+        }
+    }
+
+    private void validateAssistantRequest(AssistantAccountRequest request) {
+        if (request == null
+                || !StringUtils.hasText(request.getUsername())
+                || !StringUtils.hasText(request.getFullName())) {
+            throw new IllegalArgumentException(
+                    "Assistant username and full name are required."
+            );
+        }
+        validatePassword(request.getPassword());
+    }
+
     // Check all three account tables for a duplicate username.
     private void validateUsernameAvailable(
             String username,
@@ -216,6 +295,13 @@ public class CoachService {
             throw new IllegalArgumentException(
                     "This username is already used by another account."
             );
+        }
+
+        if (playerRepository.findByUsername(normalizedUsername).isPresent()
+                || treasurerRepository.findByUsername(normalizedUsername).isPresent()
+                || secretaryRepository.findByUsername(normalizedUsername).isPresent()
+                || teamManagerRepository.findByUsername(normalizedUsername).isPresent()) {
+            throw new IllegalArgumentException("This username is already used by another account.");
         }
 
         if (teamDoctorRepository

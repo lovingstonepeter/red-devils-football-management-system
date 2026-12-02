@@ -81,6 +81,7 @@ public class AuthService {
         spectator.setPassword(
                 passwordEncoder.encode(registerDTO.getPassword())
         );
+        spectator.setMustChangePassword(false);
 
         spectator.setRole(Role.SPECTATOR);
 

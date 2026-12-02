@@ -1,6 +1,7 @@
 package com.example.thymeleaftutorial4.controller;
 
 import com.example.thymeleaftutorial4.dto.TeamManagerDTOs.CreateRequest;
+import com.example.thymeleaftutorial4.dto.AssistantAccountRequest;
 import com.example.thymeleaftutorial4.service.TeamManagerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,6 +27,7 @@ public class TeamManagerController {
     public String manageTeamManagers(Model model) {
         model.addAttribute("teamManagers", teamManagerService.getAllTeamManagers());
         model.addAttribute("teamManagerCreateRequest", new CreateRequest());
+        model.addAttribute("assistantAccountRequest", new AssistantAccountRequest());
         return "teamManagers/manage";
     }
 
@@ -36,10 +38,24 @@ public class TeamManagerController {
         return "redirect:/teamManagers/manage";
     }
 
-    @GetMapping("/delete/{id}")
+    @PostMapping("/delete/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public String deleteTeamManager(@PathVariable Long id) {
         teamManagerService.deleteTeamManagerById(id);
+        return "redirect:/teamManagers/manage";
+    }
+
+    @PostMapping("/{id}/assistant")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String addAssistant(@PathVariable Long id, @ModelAttribute AssistantAccountRequest request) {
+        teamManagerService.addAssistant(id, request);
+        return "redirect:/teamManagers/manage";
+    }
+
+    @PostMapping("/{id}/assistant/delete")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String deleteAssistant(@PathVariable Long id) {
+        teamManagerService.deleteAssistant(id);
         return "redirect:/teamManagers/manage";
     }
 }

@@ -43,41 +43,41 @@
         </div>
 
         <!-- FILE SIZE ERROR BANNER -->
-        <div th:if="${errorMessage}" style="background: rgba(210, 20, 58, 0.2); border: 1px solid var(--rd-red); color: white; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; text-align: center;">
+        <div th:if="${errorMessage}">
             <strong th:text="${errorMessage}">File error message</strong>
         </div>
 
         <!-- ADD COACH FORM -->
-        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+        <div class="rd-feature-card">
             <h3>Add New Coach</h3>
-            <form th:action="@{/coaches/add}" th:object="${coachCreateRequest}" method="post" enctype="multipart/form-data" style="display: grid; gap: 1rem; margin-top: 1rem;">
+            <form th:action="@{/coaches/add}" th:object="${coachCreateRequest}" method="post" enctype="multipart/form-data">
                 <div>
                     <label>Username:</label>
-                    <input type="text" th:field="*{username}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{username}" required>
                 </div>
                 <div>
-                    <label>Password (min 8 chars):</label>
-                    <input type="password" th:field="*{password}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <label>Initial password (minimum 8 characters; user must change it after signing in):</label>
+                    <input type="password" th:field="*{password}" required>
                 </div>
                 <div>
                     <label>Full Name:</label>
-                    <input type="text" th:field="*{fullName}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{fullName}" required>
                 </div>
                 <div>
                     <label>Email:</label>
-                    <input type="email" th:field="*{email}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="email" th:field="*{email}">
                 </div>
                 <div>
                     <label>Phone Number:</label>
-                    <input type="text" th:field="*{phoneNumber}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{phoneNumber}">
                 </div>
                 <div>
                     <label>Specialization (e.g., Head Coach):</label>
-                    <input type="text" th:field="*{specialization}" style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{specialization}">
                 </div>
                 <div>
                     <label>Coach Photo (Max 10MB):</label>
-                    <input type="file" th:field="*{image}" accept="image/*" style="width: 100%; padding: 0.5rem; color: white;">
+                    <input type="file" th:field="*{image}" accept="image/*">
                 </div>
                 <button type="submit" class="rd-primary-button">Save Coach</button>
             </form>
@@ -86,27 +86,42 @@
         <!-- COACHES LIST TABLE -->
         <div class="rd-feature-card">
             <h3>Registered Coaches</h3>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
+            <table>
                 <thead>
-                <tr style="border-bottom: 1px solid var(--rd-red);">
-                    <th style="padding: 0.75rem;">Photo</th>
-                    <th style="padding: 0.75rem;">Full Name</th>
-                    <th style="padding: 0.75rem;">Username</th>
-                    <th style="padding: 0.75rem;">Specialization</th>
-                    <th style="padding: 0.75rem;">Actions</th>
+                <tr>
+                    <th>Photo</th>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Specialization</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="coach : ${coaches}" style="border-bottom: 1px solid var(--rd-gray);">
-                    <td style="padding: 0.75rem;">
-                        <img th:if="${coach.imageName != null}" th:src="@{'/uploads/' + ${coach.imageName}}" alt="Photo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                <tr th:each="coach : ${coaches}">
+                    <td>
+                        <img th:if="${coach.imageName != null}" th:src="@{'/uploads/' + ${coach.imageName}}" alt="Photo">
                         <span th:if="${coach.imageName == null}">No Photo</span>
                     </td>
-                    <td style="padding: 0.75rem;" th:text="${coach.fullName}">Coach Name</td>
-                    <td style="padding: 0.75rem;" th:text="${coach.username}">username</td>
-                    <td style="padding: 0.75rem;" th:text="${coach.specialization}">Head Coach</td>
-                    <td style="padding: 0.75rem;">
-                        <a th:href="@{'/coaches/delete/' + ${coach.id}}" style="color: var(--rd-red); text-decoration: none; font-weight: bold;">Delete</a>
+                    <td th:text="${coach.fullName}">Coach Name</td>
+                    <td th:text="${coach.username}">username</td>
+                    <td th:text="${coach.specialization}">Head Coach</td>
+                    <td>
+                        <div th:if="${coach.assistantId != null}">
+                            <span th:text="${coach.assistantFullName + ' (' + coach.assistantUsername + ')'}">Assistant name</span>
+                            <form th:action="@{'/coaches/' + ${coach.id} + '/assistant/delete'}" method="post">
+                                <button type="submit" class="rd-danger-button">Remove assistant</button>
+                            </form>
+                        </div>
+                        <form th:if="${coach.assistantId == null}" th:action="@{'/coaches/' + ${coach.id} + '/assistant'}" method="post" class="rd-inline-form">
+                            <input type="text" name="username" placeholder="Assistant username" required>
+                            <input type="text" name="fullName" placeholder="Assistant full name" required>
+                            <input type="password" name="password" placeholder="Initial password (8+ chars)" minlength="8" required>
+                            <button type="submit" class="rd-secondary-button">Add assistant</button>
+                        </form>
+                        <form th:if="${coach.assistantId == null}" th:action="@{'/coaches/delete/' + ${coach.id}}" method="post">
+                            <button type="submit">Delete</button>
+                        </form>
+                        <span th:if="${coach.assistantId != null}">Remove assistant before deleting coach</span>
                     </td>
                 </tr>
                 </tbody>

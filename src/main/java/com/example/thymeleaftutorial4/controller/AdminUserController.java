@@ -40,12 +40,7 @@ public class AdminUserController {
     }
 
     // DELETE / DEACTIVATE: Deactivate a staff account
-    /*@GetMapping("/delete/{id}")
-    public String deleteUser(@PathVariable Long id) {
-        userService.deleteUserById(id);
-        return "redirect:/users/manage?deactivated";
-    }*/
-    @GetMapping("/delete/{id}")
+    @PostMapping("/delete/{id}")
     public String deleteUser(@PathVariable Long id, org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
         try {
             userService.deleteUserById(id);

@@ -40,24 +40,24 @@
         </div>
 
         <!-- Feedback Alerts -->
-        <div th:if="${successMessage}" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10B981; padding: 0.75rem; border-radius: 4px; margin-bottom: 1.5rem; text-align: center;" th:text="${successMessage}"></div>
-        <div th:if="${errorMessage}" style="background: rgba(210, 20, 58, 0.2); border: 1px solid var(--rd-red); padding: 0.75rem; border-radius: 4px; margin-bottom: 1.5rem; text-align: center;" th:text="${errorMessage}"></div>
-        <div th:if="${param.resetSuccess}" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10B981; padding: 0.75rem; border-radius: 4px; margin-bottom: 1.5rem; text-align: center;">
+        <div th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" th:text="${errorMessage}"></div>
+        <div th:if="${param.resetSuccess}">
             Password reset successfully! Target user will be required to change password on next login.
         </div>
 
         <!-- UNIVERSAL PASSWORD RESET FORM -->
-        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+        <div class="rd-feature-card">
             <h3>Reset Account Password (Any Staff or User)</h3>
-            <p style="color: var(--rd-text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Enter any registered system username (Admin, Coach, Doctor, Treasurer, Secretary, Manager, or User) to assign a temporary password.</p>
-            <form th:action="@{/users/reset-password}" method="post" style="display: grid; gap: 1rem;">
+            <p>Enter any registered system username (Admin, Coach, Doctor, Treasurer, Secretary, Manager, or User) to assign a temporary password.</p>
+            <form th:action="@{/users/reset-password}" method="post">
                 <div>
                     <label>Target Username:</label>
-                    <input type="text" name="username" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                    <input type="text" name="username" required>
                 </div>
                 <div>
                     <label>New Temporary Password (min 8 characters):</label>
-                    <input type="password" name="newPassword" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px;">
+                    <input type="password" name="newPassword" required>
                 </div>
                 <button type="submit" class="rd-primary-button">Reset & Force Password Update</button>
             </form>
@@ -66,23 +66,25 @@
         <!-- SYSTEM USERS LIST -->
         <div class="rd-feature-card">
             <h3>Registered Core System Accounts</h3>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left; font-size: 0.9rem;">
+            <table>
                 <thead>
-                <tr style="border-bottom: 1px solid var(--rd-red);">
-                    <th style="padding: 0.75rem;">Username</th>
-                    <th style="padding: 0.75rem;">Role</th>
-                    <th style="padding: 0.75rem;">Status</th>
-                    <th style="padding: 0.75rem;">Actions</th>
+                <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="u : ${users}" style="border-bottom: 1px solid var(--rd-gray);">
-                    <td style="padding: 0.75rem;" th:text="${u.username}">username</td>
-                    <td style="padding: 0.75rem;" th:text="${u.role}">ROLE</td>
-                    <td style="padding: 0.75rem;" th:text="${u.active ? 'Active' : 'Inactive'}">Active</td>
-                    <td style="padding: 0.75rem;">
-                        <a th:if="${u.active}" th:href="@{'/users/delete/' + ${u.id}}" style="color: var(--rd-red); font-weight: bold; text-decoration: none;">Deactivate</a>
-                        <span th:unless="${u.active}" style="color: var(--rd-text-muted);">Deactivated</span>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.username}">username</td>
+                    <td th:text="${u.role}">ROLE</td>
+                    <td th:text="${u.active ? 'Active' : 'Inactive'}">Active</td>
+                    <td>
+                        <form th:if="${u.active}" th:action="@{'/users/delete/' + ${u.id}}" method="post">
+                            <button type="submit">Deactivate</button>
+                        </form>
+                        <span th:unless="${u.active}">Deactivated</span>
                     </td>
                 </tr>
                 </tbody>

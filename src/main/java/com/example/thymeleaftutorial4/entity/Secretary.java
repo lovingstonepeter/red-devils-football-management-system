@@ -33,6 +33,13 @@ public class Secretary {
     @Enumerated(EnumType.STRING)
     private Role role = Role.SECRETARY;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "primary_secretary_id", unique = true)
+    private Secretary primarySecretary;
+
+    @OneToOne(mappedBy = "primarySecretary", fetch = FetchType.LAZY)
+    private Secretary assistantSecretary;
+
     @Enumerated(EnumType.STRING)
     private EmploymentStatus employmentStatus = EmploymentStatus.ACTIVE;
 

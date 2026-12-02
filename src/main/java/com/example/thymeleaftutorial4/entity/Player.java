@@ -29,7 +29,7 @@ public class Player {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role = Role.USER; // Players act as standard view-only users
+    private Role role = Role.PLAYER;
 
     private boolean mustChangePassword = true;
 

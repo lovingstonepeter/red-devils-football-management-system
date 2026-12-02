@@ -56,7 +56,8 @@ public class ContributionController {
     }
 
     // Delete a campaign
-    @GetMapping("/campaign/delete/{id}")
+    @PostMapping("/campaign/delete/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'TREASURER')")
     public String deleteCampaign(@PathVariable Long id) {
         contributionService.deleteCampaign(id);
         return "redirect:/contributions";

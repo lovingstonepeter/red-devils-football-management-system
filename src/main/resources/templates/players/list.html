@@ -44,12 +44,12 @@
 
     <div class="rd-card-grid">
       <div th:each="player : ${players}" class="rd-feature-card">
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-          <img th:if="${player.imageName != null}" th:src="@{'/uploads/' + ${player.imageName}}" alt="Player Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rd-red);">
-          <div th:if="${player.imageName == null}" style="width: 60px; height: 60px; border-radius: 50%; background: var(--rd-gray); display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">No Photo</div>
+        <div>
+          <img th:if="${player.imageName != null}" th:src="@{'/uploads/' + ${player.imageName}}" alt="Player Photo">
+          <div th:if="${player.imageName == null}">No Photo</div>
           <div>
-            <h3 th:text="${player.fullName}" style="margin-bottom: 0.25rem;">Player Name</h3>
-            <p style="color: var(--rd-red); font-weight: bold; font-size: 0.85rem;" th:text="'Jersey #' + ${player.jerseynumber}">Jersey #10</p>
+            <h3 th:text="${player.fullName}">Player Name</h3>
+            <p th:text="'Jersey #' + ${player.jerseynumber}">Jersey #10</p>
           </div>
         </div>
         <p><strong>Position:</strong> <span th:text="${player.position}">Midfielder</span></p>

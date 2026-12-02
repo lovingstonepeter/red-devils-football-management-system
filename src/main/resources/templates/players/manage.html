@@ -43,33 +43,34 @@
         </div>
 
         <!-- FILE SIZE ERROR BANNER -->
-        <div th:if="${errorMessage}" style="background: rgba(210, 20, 58, 0.2); border: 1px solid var(--rd-red); color: white; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; text-align: center;">
+        <div th:if="${errorMessage}">
             <strong th:text="${errorMessage}">File error message</strong>
         </div>
 
         <!-- ADD PLAYER FORM -->
-        <div class="rd-feature-card" style="margin-bottom: 2rem;">
+        <div class="rd-feature-card">
             <h3>Add New Player</h3>
-            <form th:action="@{/players/add}" th:object="${playerRequest}" method="post" enctype="multipart/form-data" style="display: grid; gap: 1rem; margin-top: 1rem;">
+            <p>Player accounts receive a generated initial password. Use User Management to set a temporary password, which the player must change at first sign-in.</p>
+            <form th:action="@{/players/add}" th:object="${playerRequest}" method="post" enctype="multipart/form-data">
                 <div>
                     <label>Username:</label>
-                    <input type="text" th:field="*{username}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{username}" required>
                 </div>
                 <div>
                     <label>Full Name:</label>
-                    <input type="text" th:field="*{fullName}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{fullName}" required>
                 </div>
                 <div>
                     <label>Jersey Number:</label>
-                    <input type="text" th:field="*{jerseynumber}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{jerseynumber}" required>
                 </div>
                 <div>
                     <label>Position:</label>
-                    <input type="text" th:field="*{position}" required style="width: 100%; padding: 0.5rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray);">
+                    <input type="text" th:field="*{position}" required>
                 </div>
                 <div>
                     <label>Player Photo (Max 10MB):</label>
-                    <input type="file" th:field="*{image}" accept="image/*" style="width: 100%; padding: 0.5rem; color: white;">
+                    <input type="file" th:field="*{image}" accept="image/*">
                 </div>
                 <!--<div>
                     <label><input type="checkbox" th:field="*{active}"> Active Status</label>
@@ -81,29 +82,31 @@
         <!-- PLAYERS LIST TABLE -->
         <div class="rd-feature-card">
             <h3>Registered Squad</h3>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
+            <table>
                 <thead>
-                <tr style="border-bottom: 1px solid var(--rd-red);">
-                    <th style="padding: 0.75rem;">Photo</th>
-                    <th style="padding: 0.75rem;">Name</th>
-                    <th style="padding: 0.75rem;">Jersey</th>
-                    <th style="padding: 0.75rem;">Position</th>
-                    <th style="padding: 0.75rem;">Status</th>
-                    <th style="padding: 0.75rem;">Actions</th>
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Jersey</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="player : ${players}" style="border-bottom: 1px solid var(--rd-gray);">
-                    <td style="padding: 0.75rem;">
-                        <img th:if="${player.imageName != null}" th:src="@{'/uploads/' + ${player.imageName}}" alt="Photo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                <tr th:each="player : ${players}">
+                    <td>
+                        <img th:if="${player.imageName != null}" th:src="@{'/uploads/' + ${player.imageName}}" alt="Photo">
                         <span th:if="${player.imageName == null}">No Photo</span>
                     </td>
-                    <td style="padding: 0.75rem;" th:text="${player.fullName}">Player Name</td>
-                    <td style="padding: 0.75rem;" th:text="${player.jerseynumber}">10</td>
-                    <td style="padding: 0.75rem;" th:text="${player.position}">Midfielder</td>
-                    <td style="padding: 0.75rem;" th:text="${player.active ? 'Active' : 'Inactive'}">Active</td>
-                    <td style="padding: 0.75rem;">
-                        <a th:href="@{'/players/delete/' + ${player.id}}" style="color: var(--rd-red); text-decoration: none; font-weight: bold;">Delete</a>
+                    <td th:text="${player.fullName}">Player Name</td>
+                    <td th:text="${player.jerseynumber}">10</td>
+                    <td th:text="${player.position}">Midfielder</td>
+                    <td th:text="${player.active ? 'Active' : 'Inactive'}">Active</td>
+                    <td>
+                        <form th:action="@{'/players/delete/' + ${player.id}}" method="post">
+                            <button type="submit">Delete</button>
+                        </form>
                     </td>
                 </tr>
                 </tbody>

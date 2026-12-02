@@ -36,7 +36,7 @@ public class TreasurerController {
         return "redirect:/treasurers/manage";
     }
 
-    @GetMapping("/delete/{id}")
+    @PostMapping("/delete/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public String deleteTreasurer(@PathVariable Long id) {
         treasurerService.deleteTreasurerById(id);

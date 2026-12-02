@@ -8,34 +8,34 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
-<body class="rd-dashboard-page" style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem 0;">
+<body class="rd-dashboard-page rd-auth-page">
 
-<div class="rd-feature-card" style="width: 100%; max-width: 400px;">
-    <div style="text-align: center; margin-bottom: 1.5rem;">
-        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo" style="width: 64px; height: 64px; margin-bottom: 0.5rem;">
+<div class="rd-feature-card rd-auth-card">
+    <div class="rd-auth-brand">
+        <img class="rd-logo" th:src="@{/images/RED_DEVILS_FC.jpg}" alt="Logo">
         <h2>RED DEVILS <span>FC</span></h2>
-        <p style="color: var(--rd-text-muted); font-size: 0.85rem;">Create a spectator account</p>
+        <p>Create a spectator account</p>
     </div>
 
-    <div th:if="${error}" style="background: rgba(210, 20, 58, 0.2); border: 1px solid var(--rd-red); padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; font-size: 0.85rem; text-align: center;" th:text="${error}">
+    <div th:if="${error}" th:text="${error}">
         Error message
     </div>
 
-    <form th:action="@{/register}" th:object="${registerDTO}" method="post" style="display: grid; gap: 1rem;">
+    <form th:action="@{/register}" th:object="${registerDTO}" method="post">
         <div>
-            <label style="font-size: 0.85rem; color: var(--rd-text-muted);">Username</label>
-            <input type="text" th:field="*{username}" required style="width: 100%; padding: 0.75rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px; margin-top: 0.25rem;">
+            <label>Username</label>
+            <input type="text" th:field="*{username}" required>
         </div>
         <div>
-            <label style="font-size: 0.85rem; color: var(--rd-text-muted);">Password (min 8 characters)</label>
-            <input type="password" th:field="*{password}" required style="width: 100%; padding: 0.75rem; background: var(--rd-black); color: white; border: 1px solid var(--rd-gray); border-radius: 4px; margin-top: 0.25rem;">
+            <label>Password (min 8 characters)</label>
+            <input type="password" th:field="*{password}" required>
         </div>
-        <button type="submit" class="rd-primary-button" style="width: 100%; justify-content: center; margin-top: 0.5rem;">Register Account</button>
+        <button type="submit" class="rd-primary-button">Register Account</button>
     </form>
 
-    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem;">
-        <span style="color: var(--rd-text-muted);">Already have an account?</span>
-        <a th:href="@{/login}" style="color: var(--rd-red); text-decoration: none; font-weight: bold;">Sign in here</a>
+    <div>
+        <span>Already have an account?</span>
+        <a th:href="@{/login}">Sign in here</a>
     </div>
 </div>
 

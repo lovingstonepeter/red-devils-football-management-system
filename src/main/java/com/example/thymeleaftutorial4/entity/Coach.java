@@ -34,6 +34,13 @@ public class Coach {
     @Enumerated(EnumType.STRING)
     private Role role = Role.COACH;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "primary_coach_id", unique = true)
+    private Coach primaryCoach;
+
+    @OneToOne(mappedBy = "primaryCoach", fetch = FetchType.LAZY)
+    private Coach assistantCoach;
+
     @Enumerated(EnumType.STRING)
     private EmploymentStatus employmentStatus = EmploymentStatus.ACTIVE;
 

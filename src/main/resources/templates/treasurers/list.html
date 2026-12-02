@@ -18,12 +18,12 @@
         <div class="rd-section-heading"><div><p class="rd-eyebrow">FINANCE DEPARTMENT</p><h2>Treasury Personnel</h2></div><span class="rd-section-tag">FUNDS & AUDIT</span></div>
         <div class="rd-card-grid">
             <div th:each="t : ${treasurers}" class="rd-feature-card">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <img th:if="${t.imageName != null}" th:src="@{'/uploads/' + ${t.imageName}}" alt="Photo" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rd-red);">
-                    <div th:if="${t.imageName == null}" style="width: 60px; height: 60px; border-radius: 50%; background: var(--rd-gray); display: flex; align-items: center; justify-content: center; font-size: 0.75rem;">No Photo</div>
+                <div>
+                    <img th:if="${t.imageName != null}" th:src="@{'/uploads/' + ${t.imageName}}" alt="Photo">
+                    <div th:if="${t.imageName == null}">No Photo</div>
                     <div>
-                        <h3 th:text="${t.fullName}" style="margin-bottom: 0.25rem;">Name</h3>
-                        <p style="color: #10B981; font-weight: bold; font-size: 0.85rem;" th:text="${t.financialCertNumber}">Cert #</p>
+                        <h3 th:text="${t.fullName}">Name</h3>
+                        <p th:text="${t.financialCertNumber}">Cert #</p>
                     </div>
                 </div>
                 <p><strong>Email:</strong> <span th:text="${t.email}">email</span></p>

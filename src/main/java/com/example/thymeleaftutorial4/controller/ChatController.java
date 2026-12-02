@@ -37,7 +37,7 @@ public class ChatController {
     }
 
     // User deletes their own post (Soft delete)
-    @GetMapping("/delete/{id}")
+    @PostMapping("/delete/{id}")
     public String deleteOwnMessage(@PathVariable Long id, Principal principal) {
         chatService.softDeleteMessage(id, principal.getName());
         return "redirect:/chat";
@@ -52,7 +52,7 @@ public class ChatController {
     }
 
     // Admin permanently deletes a post
-    @GetMapping("/admin/purge/{id}")
+    @PostMapping("/admin/purge/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public String permanentDelete(@PathVariable Long id) {
         chatService.permanentDeleteMessage(id);

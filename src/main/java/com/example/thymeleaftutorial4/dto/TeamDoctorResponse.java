@@ -32,4 +32,10 @@ public class TeamDoctorResponse {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+    private Long assistantId;
+
+    private String assistantUsername;
+
+    private String assistantFullName;
 }
